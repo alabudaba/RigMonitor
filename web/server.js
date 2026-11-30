@@ -1,4 +1,4 @@
-const path = require('node:path');
+﻿const path = require('node:path');
 const fs = require('node:fs');
 const Fastify = require('fastify');
 const { ZodError } = require('zod');
@@ -104,7 +104,7 @@ async function build({
   await app.register(require('./devices'));
   app.get('/healthz', async () => ({ ok: db.prepare('SELECT 1 AS ok').get().ok === 1 }));
   await app.register(require('@fastify/static'), { root: path.join(__dirname, 'public'), serve: false });
-  for (const asset of ['app.js', 'style.css'])
+  for (const asset of ['app.js', 'style.css', 'robots.txt', 'sitemap.xml', 'googleab4ac30beebff1be.html'])
     app.get('/' + asset, (req, reply) => reply.sendFile(asset));
   for (const route of [
     '/',
@@ -172,3 +172,5 @@ if (require.main === module) {
       process.exitCode = 1;
     });
 }
+
+
