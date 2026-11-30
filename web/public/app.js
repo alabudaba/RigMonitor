@@ -38,7 +38,7 @@ function notice(message, error = false) {
   status.className = error ? 'status error' : 'status';
 }
 function title(text, description) {
-  document.title = route === '/' ? 'Fieldmeter - Real-Time PC Hardware Monitor' : text + ' Â· Fieldmeter';
+  document.title = route === '/' ? 'Fieldmeter - Real-Time PC Hardware Monitor' : text + ' · Fieldmeter';
   main.append(el('h1', text));
   if (description) main.append(el('p', description, 'intro'));
   main.append(status);
@@ -111,7 +111,7 @@ function authPage(signup) {
     email = field(form, 'Email', 'email', 'email'),
     pw = field(
       form,
-      signup ? 'Password (12â€“128 characters)' : 'Password',
+      signup ? 'Password (12–128 characters)' : 'Password',
       'password',
       signup ? 'new-password' : 'current-password',
     );
@@ -213,7 +213,7 @@ async function devices() {
     }
   }
   function deviceStatus(row) {
-    return (row.online ? 'Online' : 'Offline') + ' Â· Last seen ' + date(row.last_seen);
+    return (row.online ? 'Online' : 'Offline') + ' · Last seen ' + date(row.last_seen);
   }
   await refresh();
   main.append(button('Refresh status', refresh));
@@ -325,8 +325,8 @@ function monitor() {
   canvas.setAttribute('role', 'img');
   const chart = add(
     el('article', null, 'panel'),
-    el('h2', 'Utilization Â· last 2 minutes'),
-    el('p', 'CPU Â· mint    /    GPU Â· amber    /    RAM Â· violet', 'legend'),
+    el('h2', 'Utilization · last 2 minutes'),
+    el('p', 'CPU · mint    /    GPU · amber    /    RAM · violet', 'legend'),
     canvas,
   );
   main.append(time, metrics, chart, more);
@@ -338,7 +338,7 @@ function monitor() {
     const value = (label, text) => add(el('div', null, 'card'), el('small', label), el('strong', text));
     metrics.append(
       value('Processor', num(s?.cpu, '%')),
-      value('Graphics Â· first adapter', num(s?.gpus[0]?.load, '%')),
+      value('Graphics · first adapter', num(s?.gpus[0]?.load, '%')),
       value('Memory', num(s?.load, '%')),
     );
     const w = canvas.clientWidth || 640,
@@ -398,8 +398,8 @@ function monitor() {
       details('Sensors', [
         ['Memory used / total', num(s.used, ' GiB', 2 ** 30) + ' / ' + num(s.total, ' GiB', 2 ** 30)],
         ['CPU frequency', num(s.cpuMHz, ' MHz')],
-        ['CPU temperature / power', num(s.cpuC, ' Â°C') + ' / ' + num(s.cpuW, ' W')],
-        ['Logical processors', s.cores.map((v) => num(v, '%')).join(' Â· ') || 'N/A'],
+        ['CPU temperature / power', num(s.cpuC, ' °C') + ' / ' + num(s.cpuW, ' W')],
+        ['Logical processors', s.cores.map((v) => num(v, '%')).join(' · ') || 'N/A'],
         ['Uptime', num(s.uptimeS, ' h', 3600)],
         ['Network receive / send', num(s.rxBps, ' KiB/s', 1024) + ' / ' + num(s.txBps, ' KiB/s', 1024)],
         ['Disk read / write', num(s.readBps, ' KiB/s', 1024) + ' / ' + num(s.writeBps, ' KiB/s', 1024)],
@@ -410,7 +410,7 @@ function monitor() {
       more.append(
         details(gpu.name, [
           ['Utilization', num(gpu.load, '%')],
-          ['Temperature', num(gpu.tempC, ' Â°C')],
+          ['Temperature', num(gpu.tempC, ' °C')],
           ['Frequency', num(gpu.clockMHz, ' MHz')],
           ['Power', num(gpu.powerW, ' W')],
           ['VRAM used / total', num(gpu.vramMiB, ' MiB') + ' / ' + num(gpu.vramTotalMiB, ' MiB')],
@@ -423,12 +423,12 @@ function monitor() {
           num(v.free, ' GiB', 2 ** 30) +
             ' free of ' +
             num(v.size, ' GiB', 2 ** 30) +
-            ' Â· ' +
+            ' · ' +
             num(v.size ? 100 * (1 - v.free / v.size) : null, '% used'),
         ]),
         ...s.drives.map((d) => [
           'Physical disk ' + num(d.index),
-          (d.health || 'N/A') + ' Â· ' + num(d.tempC, ' Â°C'),
+          (d.health || 'N/A') + ' · ' + num(d.tempC, ' °C'),
         ]),
       ]),
     );
@@ -453,7 +453,7 @@ async function guest() {
   const render = monitor(),
     base = 'http://127.0.0.1:47653/v1/';
   if (!grant) {
-    notice('Disconnected Â· waiting for tray approval');
+    notice('Disconnected · waiting for tray approval');
     return;
   }
   async function local(path, token, method = 'GET') {
@@ -480,10 +480,10 @@ async function guest() {
       notice('Connected locally');
     } catch (e) {
       if ([401, 403].includes(e.status)) {
-        notice('Session ended Â· approve Guest Mode in the tray to reconnect.', true);
+        notice('Session ended · approve Guest Mode in the tray to reconnect.', true);
         return;
       }
-      notice('Disconnected or paused Â· retrying locally', true);
+      notice('Disconnected or paused · retrying locally', true);
     }
     setTimeout(refresh, 1500);
   }
@@ -527,7 +527,7 @@ async function dashboard() {
       }
     };
     ws.onclose = async (e) => {
-      notice('Disconnected Â· checking access', true);
+      notice('Disconnected · checking access', true);
       try {
         const s = await api('devices/' + id);
         rows = s.history;
