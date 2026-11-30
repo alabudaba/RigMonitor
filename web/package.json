@@ -1,0 +1,39 @@
+{
+  "name": "fieldmeter",
+  "version": "2.0.0-rc.1",
+  "description": "Windows hardware telemetry and account service",
+  "main": "server.js",
+  "scripts": {
+    "test": "node --test --test-timeout=30000 test/integration.test.js",
+    "start": "node server.js",
+    "test:browser": "node scripts/browser-check.js",
+    "test:windows": "node scripts/windows-smoke.js"
+  },
+  "keywords": [],
+  "author": "",
+  "type": "commonjs",
+  "dependencies": {
+    "@fastify/cookie": "^11.1.5",
+    "@fastify/helmet": "^13.2.0",
+    "@fastify/rate-limit": "^11.3.0",
+    "@fastify/static": "^11.0.0",
+    "@fastify/websocket": "^11.3.7",
+    "argon2": "^0.45.2",
+    "better-sqlite3": "^13.2.0",
+    "dotenv": "^18.0.10",
+    "fastify": "^5.12.8",
+    "ws": "^8.23.1",
+    "zod": "^4.6.7"
+  },
+  "engines": {
+    "node": ">=24 <27"
+  },
+  "devDependencies": {
+    "playwright-core": "1.65.1"
+  },
+  "allowScripts": {
+    "argon2": false,
+    "better-sqlite3": false
+  },
+  "private": true
+}

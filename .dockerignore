@@ -1,0 +1,14 @@
+**
+!Dockerfile
+!web/
+!web/*.js
+!web/package*.json
+!web/public/
+!web/public/**
+!web/migrations/
+!web/migrations/**
+!scripts/
+!scripts/container-entrypoint.sh
+!release/
+!release/Fieldmeter.exe
+!release/manifest.json
