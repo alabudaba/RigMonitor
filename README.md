@@ -1,8 +1,8 @@
-# Fieldmeter
+# RigMonitor
 
 Real-time PC hardware monitoring platform.
 
-Fieldmeter runs in the Windows notification area. Open its embedded dashboard for local monitoring, approve Guest Mode to show the same PC in a website, or link an account to see the computer remotely. The same x64 executable supports all three flows.
+RigMonitor runs in the Windows notification area. Open its embedded dashboard for local monitoring, approve Guest Mode to show the same PC in a website, or link an account to see the computer remotely. The same x64 executable supports all three flows.
 
 ## Run locally
 
