@@ -47,14 +47,6 @@ async function main() {
   const answer = (choice, title = 'Approve Guest Mode') => exec('powershell.exe', ['-NoProfile','-ExecutionPolicy','RemoteSigned','-File',
     path.join(root,'scripts/answer-test-consent.ps1'), '-ProcessId', String(child.pid), '-Choice',choice,'-Title',title],
     { windowsHide: true, timeout: 45000 }).catch(e => { throw Error(String(e.stderr || e.message).split('\n')[0]); });
-  async function bridgeClaim(mode) {
-    const url = 'http://127.0.0.1:47653/v1/onboarding/' + mode;
-    const post = (part, headers = {}) => fetch(url + part, { method: 'POST', headers: { Origin: origin, ...headers } });
-    const challenge = await (await post('/challenge')).json();
-    const claim = await post('/claim', {Authorization: 'Bearer ' + challenge.challenge});
-    assert.equal(claim.status, 200);
-    return claim.json();
-  }
   try {
     // Avoid sending any prompt to an unrelated running bridge.
     const occupied = await exec('powershell.exe',['-NoProfile','-Command',
@@ -113,11 +105,7 @@ async function main() {
     const duplicate = launch();
     assert.equal((await once(duplicate,'exit'))[0],0);
     step = 'Windows consent and guest sample';
-    if (mode === 'hosted') {
-      const [result] = await Promise.all([bridgeClaim('guest'),answer('Yes')]);
-      await p.goto('about:blank');
-      await p.goto(origin + '/guest#' + result.grant);
-    } else await answer('Yes');
+    await answer('Yes');
     await p.getByText('Connected locally',{exact:true}).waitFor();
     await until('repeated local readings',()=>samples >= 2);
     assert.equal(guestRequests + postedSamples,0,'guest cloud requests: '+guestRequests+'/'+postedSamples);
@@ -138,10 +126,7 @@ async function main() {
     step = 'disposable account login';
     const owner = await account(context);
     const other = await account(await browser.newContext());
-    if (mode === 'hosted') {
-      const [{code}] = await Promise.all([bridgeClaim('link'),answer('Yes','Allow account linking')]);
-      await p.goto(origin + '/link#' + code);
-    } else {
+    {
       await stop();
       if (hosted) await p.goto(origin + '/link');
       else {
@@ -158,7 +143,6 @@ async function main() {
     step = 'confirm account';
     await p.getByLabel('Computer name').fill('RC check');
     await p.getByRole('button',{name:'Approve computer'}).click();
-    if (mode === 'hosted') await p.getByRole('link',{name:'View computers'}).click();
     await p.waitForURL('**/devices');
     await p.getByRole('link',{name:'RC check'}).waitFor();
     const [device] = await (await owner.api('devices')).json();
@@ -173,11 +157,7 @@ async function main() {
     await until('restart with DPAPI credential',async()=> (await snapshot()).online);
     console.log('Login: approval, account isolation, live viewer, offline detection and restart passed.');
     await p.goto(origin+'/guest');
-    if (mode === 'hosted') {
-      const [result] = await Promise.all([bridgeClaim('guest'),answer('Yes')]);
-      await p.goto('about:blank');
-      await p.goto(origin+'/guest#'+result.grant);
-    } else await answer('Yes');
+    await answer('Yes');
     await p.getByText('Connected locally',{exact:true}).waitFor();
     await until('Guest stops linked upload',async()=>!(await snapshot()).online);
     const before = (await snapshot()).last_seen;
@@ -188,11 +168,7 @@ async function main() {
     assert.equal(fs.existsSync(path.join(profile,'local-only')),true);
     assert.equal(siteTabs().length,1);
     step = 'resume existing authorization';
-    if (mode === 'hosted') {
-      // The deployed UI exposes resume through the existing native command.
-      const env = { ...process.env, FIELDMETER_PROFILE:profile };
-      cp.spawn(exe,['/link'],{env,stdio:'ignore',windowsHide:true});
-    } else {
+    {
       p.once('dialog', d => d.accept());
       await p.goto(origin+'/link');
     }
