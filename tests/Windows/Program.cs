@@ -2,6 +2,8 @@ using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
 
+if (args.Contains("--licenses-check")) { LicenseChecks.Run(); return; }
+
 if (args.Contains("--retire-self-test")) { InstallChecks.RetireTestCopy(); return; }
 var profile = Directory.CreateTempSubdirectory("fieldmeter-native-check-");
 Environment.SetEnvironmentVariable("FIELDMETER_PROFILE", profile.FullName);

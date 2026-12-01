@@ -1,0 +1,13 @@
+Retrieved from https://github.com/epicweb-dev/invariant/blob/609aa02105257882fff65a96882db20b8bfc7fc0/README.md
+
+
+MIT
+
+<!-- prettier-ignore-start -->
+[build-badge]: https://img.shields.io/github/actions/workflow/status/epicweb-dev/invariant/release.yml?branch=main&logo=github&style=flat-square
+[build]: https://github.com/epicweb-dev/invariant/actions?query=workflow%3Arelease
+[license-badge]: https://img.shields.io/badge/license-MIT%20License-blue.svg?style=flat-square
+[license]: https://github.com/epicweb-dev/invariant/blob/main/LICENSE
+[coc-badge]: https://img.shields.io/badge/code%20of-conduct-ff69b4.svg?style=flat-square
+[coc]: https://kentcdodds.com/conduct
+<!-- prettier-ignore-end -->

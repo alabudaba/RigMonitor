@@ -11,7 +11,7 @@ const { chromium } = require('playwright-core');
 const { build } = require('../server');
 const mode = process.argv[2] || 'local';
 assert.ok(['local','hosted','preview'].includes(mode));
-const hosted = mode !== 'local';
+const hosted = ['hosted','preview'].includes(mode);
 const origin = hosted ? 'https://rigmonitor.fly.dev' : 'http://127.0.0.1:31881';
 const root = path.resolve(__dirname, '../..');
 const folder = fs.mkdtempSync(path.join(os.tmpdir(), 'fieldmeter-onboard-'));

@@ -1,0 +1,9 @@
+Vendored SQLite 3.54.1; source check-in 555e07ef33f69a0957d24d8e555b702464a1. Source: https://sqlite.org/src/info/555e07ef33f69a0957d24d8e555b702464a1
+From better-sqlite3/deps/sqlite3/sqlite3.c:
+** The author disclaims copyright to this source code.  In place of
+** a legal notice, here is a blessing:
+**
+**    May you do good and not evil.
+**    May you find forgiveness for yourself and forgive others.
+**    May you share freely, never taking more than you give.
+**

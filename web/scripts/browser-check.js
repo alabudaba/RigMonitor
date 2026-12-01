@@ -27,7 +27,7 @@ const { randomBytes } = require('node:crypto'),
     const email = 'browser@example.invalid',
       password = randomBytes(20).toString('hex');
     await page.getByLabel('Email', { exact: true }).fill(email);
-    await page.getByLabel('Password', { exact: false }).fill(password);
+    await page.locator('input[type="password"]').fill(password);
     await page.getByRole('button', { name: 'Create account' }).click();
     await page.waitForURL('**/devices');
     await page.getByText('No linked computers').waitFor();
@@ -50,13 +50,13 @@ const { randomBytes } = require('node:crypto'),
     ingest.send(JSON.stringify(sample()));
     await page.goto(origin + '/devices');
     await page.getByRole('link', { name: 'Test laptop' }).click();
-    await page.getByText('22%', { exact: true }).waitFor();
-    assert.ok(await page.locator('canvas').isVisible());
+    await page.getByText('22%', { exact: true }).first().waitFor();
+    assert.ok(await page.locator('canvas').first().isVisible());
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto(origin + '/account');
     await page.getByRole('button', { name: 'Log out' }).click();
-    await page.waitForURL('**/');
+    await page.waitForURL('**/login');
     await page.goto(origin + '/login');
     await page.getByLabel('Email', { exact: true }).fill(email);
     await page.getByLabel('Password', { exact: true }).fill(password);

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="260" viewBox="0 0 1200 260" role="img" aria-labelledby="title desc">
+<title id="title">RigMonitor</title><desc id="desc">Local clarity. Remote visibility. Windows hardware monitoring.</desc>
+<rect width="1200" height="260" rx="24" fill="#0a0c0f"/>
+<rect x="64" y="72" width="116" height="116" rx="28" fill="#39dcff"/>
+<path d="M86 158v-58h25a18 18 0 0 1 0 36H86m22-3 23 25m29-51a28 28 0 1 0 0 42v-21h-17" fill="none" stroke="#10152e" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="218" y="130" fill="#f3f5f8" font-family="Segoe UI,Arial,sans-serif" font-size="58" font-weight="700">RigMonitor</text>
+<text x="220" y="173" fill="#a9b6c8" font-family="Segoe UI,Arial,sans-serif" font-size="24">Local clarity. Remote visibility.</text>
+<text x="936" y="100" fill="#39dcff" font-family="Segoe UI,Arial,sans-serif" font-size="17">WINDOWS x64</text>
+<text x="936" y="132" fill="#a9b6c8" font-family="Segoe UI,Arial,sans-serif" font-size="17">OPEN SOURCE</text>
+</svg>

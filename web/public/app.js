@@ -784,7 +784,7 @@ async function guest() {
     actions(downloadApp(), button('Reconnect', () => location.reload())),
     el(
       'p',
-      'If the browser blocks local access, choose Open Fieldmeter in the tray for the embedded dashboard.', 'secondary-note'
+      'If the browser blocks local access, choose Open RigMonitor in the tray for the embedded dashboard.', 'secondary-note'
     ),
   );
   const render = monitor();

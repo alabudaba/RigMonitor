@@ -19,7 +19,9 @@ const wait = ms => new Promise(resolve => setTimeout(resolve,ms));
   receiver.listen(0,'127.0.0.1');
   await once(receiver,'listening');
   try {
-    for (const mode of ['paused','local']) {
+    const modes=(process.env.BENCH_MODES || 'paused,local').split(',');
+    if (!modes.length || modes.some(mode=>!['paused','local'].includes(mode))) throw Error('Invalid benchmark mode');
+    for (const mode of modes) {
       const profile = path.join(directory, mode);
       fs.mkdirSync(profile);
       if (mode === 'paused') fs.writeFileSync(path.join(profile,'paused'),'');

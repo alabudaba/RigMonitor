@@ -1,0 +1,44 @@
+# RigMonitor third-party notices · 2.0.0-rc.4
+
+RigMonitor's original code is MIT licensed; see LICENSE. Third-party code keeps its own copyright and license. Nothing here removes a notice, restricts modification for private use, or prohibits reverse engineering to debug modifications to LGPL components. Full texts in docs/third-party are reproduced unchanged and embedded in the standalone EXE under **Third-party licenses and source**. Website: /licenses. Redistribution must retain this document, LICENSE, all third-party texts and equivalent access to the corresponding source archives listed below.
+
+## Actual Windows distribution
+
+The untrimmed, self-contained win-x64 bundle is inspected directly by scripts/ReleaseInspector, including decompression of each bundle entry and hashes of embedded PawnIO resources. `desktop-inventory.json` in each package is the authoritative file-by-file list, with versions, embedded resources and SHA-256. A NuGet restore graph alone is not a distribution inventory.
+
+| Distributed component | Exact version | Copyright / attribution | License | Corresponding source |
+| --- | --- | --- | --- | --- |
+| LibreHardwareMonitorLib.dll | 0.9.6 | LibreHardwareMonitor contributors; Open Hardware Monitor contributors (Michael Möller, 2009–2020); retain all file headers in source | MPL-2.0 | https://github.com/LibreHardwareMonitor/LibreHardwareMonitor/tree/3d331e3370efb858411f19511373eff65a218701 |
+| BlackSharp.Core.dll | 1.0.7 | Florian K. | MPL-2.0 | https://github.com/Blacktempel/BlackSharp/tree/c70b735c6cec123ee8a046ac4a0bc6c606f52cf0 |
+| DiskInfoToolkit.dll | 1.1.2 | Florian K. | MPL-2.0 | https://github.com/Blacktempel/DiskInfoToolkit/tree/25319eae5781e75bcf141e844ceab2afe94d40ea |
+| RAMSPDToolkit-NDD.dll | 1.4.2 | Florian K. | MPL-2.0 | https://github.com/Blacktempel/RAMSPDToolkit/tree/3b47b960e0830fef344624ad5e389675d5f0a1ce |
+| HidSharp.dll | 2.6.4 | Copyright 2010–2025 James F. Bellinger, http://software.seekye.com/hidsharp | Apache-2.0 | https://github.com/IntergatedCircuits/HidSharp/tree/29e9ddd82700aacf0fd52aafab7db0aa9facfdf3 ; exact distribution: https://www.nuget.org/packages/HidSharp/2.6.4 |
+| Mono.Posix.NETStandard.dll; MonoPosixHelper.dll; libMonoPosixHelper.dll | NuGet 1.0.0 | © Microsoft Corporation. All rights reserved.; Mono authors, including Novell, Inc. and Jonathan Pryor | MIT for managed Mono.Posix; package-wide license also identifies BSD-3-Clause portions. Native helper provenance remains a release blocker (below). | https://www.nuget.org/packages/Mono.Posix.NETStandard/1.0.0 ; https://github.com/mono/mono/tree/mono-5.10.0.160/mcs/class/Mono.Posix ; https://github.com/mono/mono/tree/mono-5.10.0.160/support (historical reference, not an asserted exact build revision) |
+| System.IO.Ports.dll | 10.0.3 (c2435c3e0f46de784341ac3ed62863ce77e117b4) | © Microsoft Corporation. All rights reserved.; .NET Foundation and contributors | MIT, with upstream third-party notices | https://github.com/dotnet/runtime/tree/c2435c3e0f46de784341ac3ed62863ce77e117b4 |
+| System.Management.dll | 10.0.15 (8e0f8ed2312954727f8919d7d1c2f78b483b4ee7) | © Microsoft Corporation. All rights reserved.; .NET Foundation and contributors | MIT | https://github.com/dotnet/runtime/tree/8e0f8ed2312954727f8919d7d1c2f78b483b4ee7 |
+| Microsoft.NETCore.App runtime, native host and framework assemblies | 10.0.15 | © .NET Foundation and Contributors; Microsoft Corporation; upstream third-party authors in retained notices | MIT plus component licenses in runtime THIRD-PARTY-NOTICES | https://github.com/dotnet/runtime/tree/8e0f8ed2312954727f8919d7d1c2f78b483b4ee7 |
+| Microsoft.AspNetCore.App assemblies | 10.0.15 | © .NET Foundation and Contributors; Microsoft Corporation; upstream third-party authors | MIT plus upstream THIRD-PARTY-NOTICES | https://github.com/dotnet/aspnetcore/tree/v10.0.15 |
+| Microsoft.WindowsDesktop.App (Windows Forms / WPF assemblies and native libraries) | 10.0.15 | © .NET Foundation and Contributors; Microsoft Corporation; upstream third-party authors | MIT plus upstream third-party notices | https://github.com/dotnet/winforms/tree/v10.0.15 ; https://github.com/dotnet/wpf/tree/v10.0.15 |
+| Embedded PawnIO.Modules, twelve modules listed below | 0.2.2 (e12a858d952461ee2e919897cacbff7f905fe370) | Copyright (C) 2025 namazso <admin@namazso.eu> and contributors; retain source file notices | LGPL-2.1-or-later | https://github.com/namazso/PawnIO.Modules/tree/e12a858d952461ee2e919897cacbff7f905fe370 |
+
+System.IO.FileSystem.AccessControl 5.0.0 is restored, but its runtime DLL is replaced by the 10.0.15 framework DLL. System.Threading.AccessControl, Microsoft.Win32.Registry.AccessControl and the other framework libraries also come from that runtime. Microsoft.NET.ILLink.Tasks is build tooling, not bundled. Non-Windows System.IO.Ports native runtime packages are restored, not shipped in win-x64. No Aga.Controls UI assembly is bundled; its BSD notice is retained verbatim in LibreHardwareMonitor-NOTICES.txt as upstream supplied it. A self-contained framework carries unused assemblies too; the inventory enumerates them all rather than implying they are executed.
+
+## PawnIO source and rebuilding
+
+Embedded names: AMDFamily0F, AMDFamily10, AMDFamily17, IntelMSR, IsaBridgeEC, LpcACPIEC, LpcCrOSEC, LpcIO, RyzenSMU, SmbusI801, SmbusNCT6793, SmbusPIIX4. Each is a `.bin` resource inside LibreHardwareMonitorLib.dll. Its pinned source's Resources/PawnIo/README incorrectly identifies release 0.1.6; byte comparisons of every embedded module against official release assets establish 0.2.2. The package inventory records the hashes; the audit compares all twelve against the signed upstream release and source-tree binaries.
+
+Ship `RigMonitor-<version>-sources.zip` from the same release as the EXE and Windows ZIP. It contains RigMonitor source, the four MPL library source archives, PawnIO module sources, includes and upstream build workflow, and source provenance/hashes. The source-lock file pins immutable revisions. See docs/RELINKING.md for rebuilding and rebundling. The EXE's single-file packaging is not itself a license exemption.
+
+**Unresolved:** a recipient-usable modified-module execution route must be demonstrated. The upstream binary modules are signed, and rebuilding an unsigned module is not sufficient evidence it can run with the standard driver. Do not publish this candidate while docs/licensing-status.json contains blockers. PawnIO's separately installed kernel driver/installer is not distributed by RigMonitor; adding it would require a separate licensing and security audit.
+
+## Mono.Posix.NETStandard license verification
+
+The exact installed 1.0.0 `.nuspec` identifies Microsoft, copyright © Microsoft Corporation, and license URL https://go.microsoft.com/fwlink/?linkid=869050, which currently resolves to https://github.com/mono/mono/blob/main/LICENSE. That file says runtime/class libraries are MIT with BSD-3-Clause portions; its GPL references include build-time tools, not a blanket GPL license for Mono.Posix. Historical Mono.Posix source files have MIT permission headers (for example Mono.Unix/UnixSignal.cs, © 2008 Novell, Inc.). Preserve Mono-LICENSE.txt in full rather than falsely relabeling the package LGPL, Apache-only or GPL-only.
+
+**Unresolved:** this package has no pinned source revision, and bundles two native helper payloads. The contemporary general Mono license and a historical source snapshot alone do not prove their exact build/file provenance. Confirm those payloads with upstream, supply their notices, or use a separately tested dependency strategy before public redistribution. Do not assume that this uncertainty is resolved by the managed library's MIT license.
+
+## License files and server dependencies
+
+All twelve originally collected files under docs/third-party are retained byte-for-byte. Additional runtime notices and component attribution may be added alongside them. `docs/third-party-audit.json` records the original hashes and review findings. `docs/backend-inventory.json` and `docs/backend-licenses.md` separately enumerate the exact locked production npm packages, their source/tarball locations and license texts, including vendored native notices. Backend packages are not in RigMonitor.exe. Node and Debian components remain governed by the notices included in their Docker base image; retain those when redistributing the container.
+
+Backend audit limitation: @epic-web/invariant 1.0.0 declares MIT and identifies Kent C. Dodds as author, but its package contains no license file and the upstream README's LICENSE link is absent. The supplied README declaration is retained; complete authoritative copyright/terms need confirmation before calling the backend audit complete. Do not invent a copyright year or silently assume an unrelated project's license text covers it.

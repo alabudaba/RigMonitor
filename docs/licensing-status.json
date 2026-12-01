@@ -1,0 +1,8 @@
+{
+  "distributionReady": false,
+  "blockers": [
+    "Demonstrate a modified PawnIO module can be rebuilt, re-embedded, relinked and run with an appropriate driver; signed-only module acceptance needs a documented recipient-usable route.",
+    "Confirm the exact source/build provenance and file-level licenses of the two Mono.Posix.NETStandard 1.0.0 native helper payloads; the package supplies no source revision.",
+    "Backend @epic-web/invariant 1.0.0 declares MIT, but its package and upstream README provide no complete license/copyright text and the linked LICENSE file is absent; obtain authoritative terms/attribution."
+  ]
+}

@@ -42,7 +42,7 @@ internal sealed class Desk : ApplicationContext
         {
             LocalState.Log("tray-action", e);
             if (!lifetime.IsCancellationRequested)
-                MessageBox.Show(e.Message, "Fieldmeter");
+                MessageBox.Show(e.Message, "RigMonitor");
         }
         finally
         {
@@ -269,7 +269,7 @@ internal sealed class Desk : ApplicationContext
             using Form form2 = form;
             FolderBrowserDialog folderBrowserDialog = new FolderBrowserDialog();
             folderBrowserDialog.Description =
-                "Choose a folder to browse in Fieldmeter. Paired devices can see names, sizes and modification dates inside it.";
+                "Choose a folder to browse in RigMonitor. Paired devices can see names, sizes and modification dates inside it.";
             folderBrowserDialog.ShowNewFolderButton = false;
             using FolderBrowserDialog folderBrowserDialog2 = folderBrowserDialog;
             form2.Show();
@@ -327,9 +327,10 @@ internal sealed class Desk : ApplicationContext
         try
         {
             Installation.Install(Application.ExecutablePath, InstallPath, Installation.Shortcut);
+            Installation.RemoveShortcut(Installation.LegacyShortcut, InstallPath);
             MessageBox.Show(
                 "Installed. Open RigMonitor from Start next time. You can enable startup from the installed app’s tray menu.",
-                "Fieldmeter"
+                "RigMonitor"
             );
         }
         catch (Exception ex)
@@ -364,6 +365,7 @@ internal sealed class Desk : ApplicationContext
         using var run = Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Run", true);
         if (run != null) Installation.SetStartup(run, InstallPath, false);
         Installation.RemoveShortcut(Installation.Shortcut, InstallPath);
+        Installation.RemoveShortcut(Installation.LegacyShortcut, InstallPath);
         Installation.Retire(InstallPath);
         ExitThread();
     }
@@ -405,6 +407,7 @@ internal sealed class Desk : ApplicationContext
             status.Text = host.Meters.Paused ? "Monitoring paused" : guest.Active ? "Guest access active" :
                 host.Meters.PublicSample == null ? "Starting" : cloud.Status;
         contextMenuStrip.Items.Add("Guest Mode…", null, (s, e) => ActionAsync(GuestMode));
+        contextMenuStrip.Items.Add("Third-party licenses and source…", null, (_, _) => Legal.Show());
         contextMenuStrip.Items.Add("Link account / resume uploads…", null, (s, e) =>
             ActionAsync(Link)
         );

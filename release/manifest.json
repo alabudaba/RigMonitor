@@ -1,6 +1,10 @@
 {
-    "version":  "2.0.0-rc.3",
+    "version":  "2.0.0-rc.4",
+    "tag":  "v2.0.0-rc.4",
     "filename":  "RigMonitor.exe",
-    "sha256":  "c5531212780c497e2d5c5508e5abb567b79817b7df10439028624babb4634ce9",
-    "size":  65996660
+    "sha256":  "a8f50e844a8024bccabe921d7ce8bc860b59bd5f01f962fe307d8a6247e9dbf1",
+    "size":  66082676,
+    "sourceRevision":  "48be5743e6774a5926ba01d1d88bbc2886caac7c",
+    "sourceDirty":  true,
+    "distributionReady":  false
 }

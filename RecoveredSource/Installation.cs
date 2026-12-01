@@ -7,6 +7,8 @@ using Microsoft.Win32;
 internal static class Installation
 {
     internal static string Shortcut => Path.Combine(
+        Environment.GetFolderPath(Environment.SpecialFolder.Programs), "RigMonitor.lnk");
+    internal static string LegacyShortcut => Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.Programs), "Fieldmeter.lnk");
 
     internal static string StartupCommand(string exe) => "\"" + exe + "\" /background";
@@ -17,7 +19,7 @@ internal static class Installation
         var command = StartupCommand(exe);
         if (existing != null && !string.Equals(existing as string, command, StringComparison.OrdinalIgnoreCase))
         {
-            if (enable) throw new IOException("The Fieldmeter startup entry points to a different program.");
+            if (enable) throw new IOException("The RigMonitor startup entry points to a different program.");
             return;
         }
         if (enable) key.SetValue("Fieldmeter", command);
@@ -31,7 +33,8 @@ internal static class Installation
         {
             var installed = FileVersionInfo.GetVersionInfo(target);
             var current = FileVersionInfo.GetVersionInfo(source);
-            if (installed.ProductName != current.ProductName ||
+            bool legacyProduct = installed.ProductName == "Fieldmeter" && current.ProductName == "RigMonitor";
+            if ((!legacyProduct && installed.ProductName != current.ProductName) ||
                 !Version.TryParse(installed.FileVersion, out var previous) ||
                 !Version.TryParse(current.FileVersion, out var next) || previous > next)
                 throw new IOException("A newer or unrecognized installed file exists. Review it before replacing it.");

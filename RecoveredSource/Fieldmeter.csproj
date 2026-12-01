@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <AssemblyName>RigMonitor</AssemblyName><Product>Fieldmeter</Product><AssemblyTitle>RigMonitor</AssemblyTitle>
+    <AssemblyName>RigMonitor</AssemblyName><Product>RigMonitor</Product><AssemblyTitle>RigMonitor</AssemblyTitle>
     <OutputType>WinExe</OutputType>
     <TargetFramework>net10.0-windows</TargetFramework>
     <UseWindowsForms>true</UseWindowsForms>
@@ -10,8 +10,8 @@
     <PublishSingleFile>true</PublishSingleFile>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <ApplicationIcon>app.ico</ApplicationIcon>
-    <Version>2.0.0-rc.3</Version>
-    <FileVersion>2.0.0.3</FileVersion>
+    <Version>2.0.0-rc.4</Version>
+    <FileVersion>2.0.0.4</FileVersion>
     <WebsiteOrigin Condition="'$(WebsiteOrigin)' == ''">https://rigmonitor.fly.dev</WebsiteOrigin>
     <Description>Local and account-linked Windows hardware monitoring</Description>
     <RootNamespace>Fieldmeter</RootNamespace>
@@ -22,6 +22,27 @@
     <FrameworkReference Include="Microsoft.AspNetCore.App"/>
     <PackageReference Include="System.Management" Version="10.0.15"/>
     <PackageReference Include="LibreHardwareMonitorLib" Version="0.9.6"/>
+    <EmbeddedResource Include="../LICENSE" LogicalName="Licenses.LICENSE"/>
+    <EmbeddedResource Include="../THIRD-PARTY-NOTICES.md" LogicalName="Licenses.THIRD-PARTY-NOTICES.md"/>
+    <EmbeddedResource Include="../docs/RELINKING.md" LogicalName="Licenses.RELINKING.md"/>
+    <EmbeddedResource Include="../docs/third-party/*" LogicalName="Licenses.%(Filename)%(Extension)"/>
     <AssemblyMetadata Include="WebsiteOrigin" Value="$(WebsiteOrigin)"/>
+    <AssemblyMetadata Include="SourceRevision" Value="$(BuildSourceRevision)"/>
   </ItemGroup>
+  <Target Name="RecordBundleInputs" BeforeTargets="GenerateSingleFileBundle" DependsOnTargets="PrepareForBundle">
+    <WriteLinesToFile File="$(PublishDir)bundle-inputs.txt" Lines="@(FilesToBundle->'%(RelativePath)')" Overwrite="true" />
+  </Target>
+  <Target Name="ReplaceHardwareLibrary" BeforeTargets="CoreCompile" Condition="'$(ReplacementHardwareLibrary)' != ''">
+    <Error Condition="!Exists('$(ReplacementHardwareLibrary)')" Text="Replacement hardware library does not exist." />
+    <ItemGroup>
+      <ReferencePath Remove="@(ReferencePath)" Condition="'%(Filename)' == 'LibreHardwareMonitorLib'" />
+      <ReferencePath Include="$(ReplacementHardwareLibrary)" />
+    </ItemGroup>
+  </Target>
+  <Target Name="RebundleHardwareLibrary" BeforeTargets="GenerateSingleFileBundle" DependsOnTargets="PrepareForBundle" Condition="'$(ReplacementHardwareLibrary)' != ''">
+    <ItemGroup>
+      <FilesToBundle Remove="@(FilesToBundle)" Condition="'%(RelativePath)' == 'LibreHardwareMonitorLib.dll'" />
+      <FilesToBundle Include="$(ReplacementHardwareLibrary)"><RelativePath>LibreHardwareMonitorLib.dll</RelativePath></FilesToBundle>
+    </ItemGroup>
+  </Target>
 </Project>

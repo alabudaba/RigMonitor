@@ -1,10 +1,10 @@
 {
-  "name": "fieldmeter",
-  "version": "2.0.0-rc.1",
+  "name": "rigmonitor",
+  "version": "2.0.0-rc.4",
   "description": "Windows hardware telemetry and account service",
   "main": "server.js",
   "scripts": {
-    "test": "node --test --test-timeout=30000 test/integration.test.js",
+    "test": "node --test --test-timeout=30000 test/*.test.js",
     "start": "node server.js",
     "test:browser": "node scripts/browser-check.js",
     "test:windows": "node scripts/windows-smoke.js"

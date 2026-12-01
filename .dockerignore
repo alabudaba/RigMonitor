@@ -12,3 +12,10 @@
 !release/
 !release/RigMonitor.exe
 !release/manifest.json
+!LICENSE
+!THIRD-PARTY-NOTICES.md
+!docs/
+!docs/third-party/
+!docs/third-party/**
+!docs/RELINKING.md
+!docs/backend-licenses.md

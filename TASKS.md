@@ -1,4 +1,4 @@
-# Fieldmeter release checklist
+# RigMonitor release checklist
 
 - [x] Preserve the clean baseline at `276a854`, the top-level recovered EXE and the recovery archive.
 - [x] Verify authentication, schema migration, device pairing, owner isolation, telemetry, disconnect and revocation using disposable databases.

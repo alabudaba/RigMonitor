@@ -1,0 +1,44 @@
+[
+  {
+    "name": "LibreHardwareMonitor",
+    "version": "0.9.6",
+    "repository": "LibreHardwareMonitor/LibreHardwareMonitor",
+    "revision": "3d331e3370efb858411f19511373eff65a218701",
+    "sha256": "5a83ee3f504a85efb6afee4112447e60caca1b7ec2e2d71f4651570b8b9b4230"
+  },
+  {
+    "name": "BlackSharp",
+    "version": "1.0.7",
+    "repository": "Blacktempel/BlackSharp",
+    "revision": "c70b735c6cec123ee8a046ac4a0bc6c606f52cf0",
+    "sha256": "ab50d38c8cfec1cc041d924730bc417b6d9c81b5b0ff542572a03ad9163cdc1e"
+  },
+  {
+    "name": "DiskInfoToolkit",
+    "version": "1.1.2",
+    "repository": "Blacktempel/DiskInfoToolkit",
+    "revision": "25319eae5781e75bcf141e844ceab2afe94d40ea",
+    "sha256": "2df4f067370fc3bb338ce60bdee12879c67ee5377d72e6cc8d79167001039102"
+  },
+  {
+    "name": "RAMSPDToolkit",
+    "version": "1.4.2",
+    "repository": "Blacktempel/RAMSPDToolkit",
+    "revision": "3b47b960e0830fef344624ad5e389675d5f0a1ce",
+    "sha256": "a1a0b3c3e94fea2d88a70abb74a08776a7602866b1e2d6ea6c3ab262dda925ba"
+  },
+  {
+    "name": "PawnIO.Modules",
+    "version": "0.2.2",
+    "repository": "namazso/PawnIO.Modules",
+    "revision": "e12a858d952461ee2e919897cacbff7f905fe370",
+    "sha256": "bf64a7dd05f5d634fe2b38ade90e82d7e4fc4bb97958cdc2275806f215d31cf7"
+  },
+  {
+    "name": "HidSharp",
+    "version": "2.6.4",
+    "repository": "IntergatedCircuits/HidSharp",
+    "revision": "29e9ddd82700aacf0fd52aafab7db0aa9facfdf3",
+    "sha256": "3ded591912270e6adb13c93d71306b5020fe29a8bf85d8f6a3ede4e9b81213b3"
+  }
+]

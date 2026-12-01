@@ -1,0 +1,1423 @@
+[
+  {
+    "name": "@epic-web/invariant",
+    "version": "1.0.0",
+    "license": "MIT",
+    "source": "https://github.com/epicweb-dev/invariant",
+    "tarball": "https://registry.npmjs.org/@epic-web/invariant/-/invariant-1.0.0.tgz",
+    "integrity": "sha512-lrTPqgvfFQtR/eY/qkIzp98OGdNJu0m5ji3q/nJI8v3SXkRKEnWiOxMmbvcSoAIzv/cGiuvRy57k4suKQSAdwA==",
+    "notices": [
+      {
+        "name": "upstream supplemental license",
+        "sha256": "d3770e927f51d6456f97979aa643c6c07c9a36fa7b1d0123b717ee0969758d7a"
+      }
+    ]
+  },
+  {
+    "name": "@fastify/accept-negotiator",
+    "version": "2.1.2",
+    "license": "MIT",
+    "source": "git+https://github.com/fastify/accept-negotiator.git",
+    "tarball": "https://registry.npmjs.org/@fastify/accept-negotiator/-/accept-negotiator-2.1.2.tgz",
+    "integrity": "sha512-LV7MZqTwXTEt3GxBT6BU8ACztWnv++hSkMEsP3usIHiI0tA4F5EO4THhDCOr5J/ginM9DCnLCmZ6u3JLA9x8Iw==",
+    "notices": [
+      {
+        "name": "LICENSE",
+        "sha256": "e2d09f74a77005e85e9f9bd501e3b7599ccae19d918538461196dde42f7f1b97"
+      }
+    ]
+  },
+  {
+    "name": "@fastify/ajv-compiler",
+    "version": "4.0.8",
+    "license": "MIT",
+    "source": "git+https://github.com/fastify/ajv-compiler.git",
+    "tarball": "https://registry.npmjs.org/@fastify/ajv-compiler/-/ajv-compiler-4.0.8.tgz",
+    "integrity": "sha512-xYcAFYoyP/NELMgj6I7LmMAmiqeXMal0wsM2SgueN9OyMr6bVKHomO9OxuStC7bIAEl4Z3JXBbDPwpXRp59NPQ==",
+    "notices": [
+      {
+        "name": "LICENSE",
+        "sha256": "e2d09f74a77005e85e9f9bd501e3b7599ccae19d918538461196dde42f7f1b97"
+      }
+    ]
+  },
+  {
+    "name": "@fastify/cookie",
+    "version": "11.1.5",
+    "license": "MIT",
+    "source": "git+https://github.com/fastify/fastify-cookie.git",
+    "tarball": "https://registry.npmjs.org/@fastify/cookie/-/cookie-11.1.5.tgz",
+    "integrity": "sha512-hs7e0otf7n/lJMpt63EFdQb5/u8kO6DeexEtLPVTybSdItC6SwJ1O0vtTyWvKNR70LZcHLlsUr/y3jFpqtyWRA==",
+    "notices": [
+      {
+        "name": "LICENSE",
+        "sha256": "ba9677e5a34c2738c26b36bb478f95e0369cac48fbe68a01a91fd5c7972f2043"
+      }
+    ]
+  },
+  {
+    "name": "@fastify/deepmerge",
+    "version": "3.2.4",
+    "license": "MIT",
+    "source": "git+https://github.com/fastify/deepmerge.git",
+    "tarball": "https://registry.npmjs.org/@fastify/deepmerge/-/deepmerge-3.2.4.tgz",
+    "integrity": "sha512-kc8GQq5gX9RRhw0rov3DMrN8wS8yRlxJRdDzsYwwdBV/wazuVgc/1K7CKL90tlvu3RlHan6Y0R0aE3nJtBz2eQ==",
+    "notices": [
+      {
+        "name": "LICENSE",
+        "sha256": "e2d09f74a77005e85e9f9bd501e3b7599ccae19d918538461196dde42f7f1b97"
+      }
+    ]
+  },
+  {
+    "name": "@fastify/error",
+    "version": "4.3.0",
+    "license": "MIT",
+    "source": "git+https://github.com/fastify/fastify-error.git",
+    "tarball": "https://registry.npmjs.org/@fastify/error/-/error-4.3.0.tgz",
+    "integrity": "sha512-mtIdc4R7HnUMOuUDQgnJkEF+Omr2p3JrSSJ44+RME/eAQ5TqdDy5MvXAjze/RyVHhJckuJKkXnMhKfPmFMKqyA==",
+    "notices": [
+      {
+        "name": "LICENSE",
+        "sha256": "8d3c1dd501e056405ab56f4ad87b987070d55d1fe814616584ec2360045f9017"
+      }
+    ]
+  },
+  {
+    "name": "@fastify/fast-json-stringify-compiler",
+    "version": "5.2.0",
+    "license": "MIT",
+    "source": "git+https://github.com/fastify/fast-json-stringify-compiler.git",
+    "tarball": "https://registry.npmjs.org/@fastify/fast-json-stringify-compiler/-/fast-json-stringify-compiler-5.2.0.tgz",
+    "integrity": "sha512-LPTVA0w4oPITWHAvox9NgI1rDSrjUnjxX6QN5MCb9FY+HqvDsUmgLucbj9eQakqC8lYwO7UgkDPHEQLJNl9vtg==",
+    "notices": [
+      {
+        "name": "LICENSE",
+        "sha256": "e2d09f74a77005e85e9f9bd501e3b7599ccae19d918538461196dde42f7f1b97"
+      }
+    ]
+  },
+  {
+    "name": "@fastify/forwarded",
+    "version": "3.1.2",
+    "license": "MIT",
+    "source": "git+https://github.com/fastify/forwarded.git",
+    "tarball": "https://registry.npmjs.org/@fastify/forwarded/-/forwarded-3.1.2.tgz",
+    "integrity": "sha512-89WiRG+hW3VQSfCwg4Hb8b43PeyEX15K5+lEfsZ4EUth/FyOjS/lv8HsVuswUNXWiSnxMGNouE/fq/0w3VumHQ==",
+    "notices": [
+      {
+        "name": "LICENSE",
+        "sha256": "9276503e39bdcaad7d26993fae17b1e82d7ef65cf0fe0ae54c361bbc6cbc33da"
+      }
+    ]
+  },
+  {
+    "name": "@fastify/helmet",
+    "version": "13.2.0",
+    "license": "MIT",
+    "source": "git+https://github.com/fastify/fastify-helmet.git",
+    "tarball": "https://registry.npmjs.org/@fastify/helmet/-/helmet-13.2.0.tgz",
+    "integrity": "sha512-2u41U5hR9o1u3HUHLT3Njp7vWuWw+XXw8qCBwVY17pRQAN179YYKiU9f7/qEn1ITabgNTkq/Yk6gmrYPSraagA==",
+    "notices": [
+      {
+        "name": "LICENSE",
+        "sha256": "964706cd807eeda84e0244cff3b85f1fd595dcdaaee145bfee17c97e6495508c"
+      }
+    ]
+  },
+  {
+    "name": "@fastify/merge-json-schemas",
+    "version": "0.2.2",
+    "license": "MIT",
+    "source": "git+https://github.com/fastify/merge-json-schemas.git",
+    "tarball": "https://registry.npmjs.org/@fastify/merge-json-schemas/-/merge-json-schemas-0.2.2.tgz",
+    "integrity": "sha512-d/gx9sRbUCVgGRGzma46wLcwiY8noTqO2Nmjg/vbTARxHRE5bdh5PIL8s97Lt1X7ScRWRW52eVYxwIoPwIdVUA==",
+    "notices": [
+      {
+        "name": "LICENSE",
+        "sha256": "6881fdd0f607b4f202c5421b0e6de1cf72041e0207b73681bbf6509fe7b86c44"
+      }
+    ]
+  },
+  {
+    "name": "@fastify/proxy-addr",
+    "version": "5.1.3",
+    "license": "MIT",
+    "source": "git+https://github.com/fastify/proxy-addr.git",
+    "tarball": "https://registry.npmjs.org/@fastify/proxy-addr/-/proxy-addr-5.1.3.tgz",
+    "integrity": "sha512-ptgIgB+abBNTs5lsKNvFaKMCauPaTOE6ZIjxJr3FxCLehmYQQKYGg4srwwNICR9QQlFrYw59jWAo+i9GalVCaw==",
+    "notices": [
+      {
+        "name": "LICENSE",
+        "sha256": "4ffb54af38f35ca8005893c382e19f3c3e919c499d50804c00d3c124bc6508f4"
+      }
+    ]
+  },
+  {
+    "name": "@fastify/rate-limit",
+    "version": "11.3.0",
+    "license": "MIT",
+    "source": "git+https://github.com/fastify/fastify-rate-limit.git",
+    "tarball": "https://registry.npmjs.org/@fastify/rate-limit/-/rate-limit-11.3.0.tgz",
+    "integrity": "sha512-n+gmOdTRReRA+UGI/cPAvG4bW4FCDLofInXNkTX42/rkMPy/8ii8LsLWHUU1KC+jJRdBtOD9Zs+Js8168eS/4A==",
+    "notices": [
+      {
+        "name": "LICENSE",
+        "sha256": "d24d2e5bdc50e739dcc8c73f547e54fce61388ea77bb57cf836e0c6ece46f8e8"
+      }
+    ]
+  },
+  {
+    "name": "@fastify/send",
+    "version": "4.2.1",
+    "license": "MIT",
+    "source": "git+https://github.com/fastify/send.git",
+    "tarball": "https://registry.npmjs.org/@fastify/send/-/send-4.2.1.tgz",
+    "integrity": "sha512-zOB8L9z444PnGbd1Nd7gNXPz/7bnDR8Z4KNTNSwLVQuE3cTGsU9qUj1N4SjXKK0Tq4cauZYTwB+tqvlqosuKsw==",
+    "notices": [
+      {
+        "name": "LICENSE",
+        "sha256": "1756787cdb2b0e68ef6c927c41f16f60dea0e31b282fe5378babde842ad1842b"
+      }
+    ]
+  },
+  {
+    "name": "@fastify/static",
+    "version": "11.0.0",
+    "license": "MIT",
+    "source": "git+https://github.com/fastify/fastify-static.git",
+    "tarball": "https://registry.npmjs.org/@fastify/static/-/static-11.0.0.tgz",
+    "integrity": "sha512-QCa8K1wesN35bBXnI0zmXJWjUoisrTtiaXJpbGBUjWH6vATzQ9B0Z4GVjmoF08N7CtLHAOvUWzpUqxrFIJBuMQ==",
+    "notices": [
+      {
+        "name": "LICENSE",
+        "sha256": "ba9677e5a34c2738c26b36bb478f95e0369cac48fbe68a01a91fd5c7972f2043"
+      }
+    ]
+  },
+  {
+    "name": "@fastify/websocket",
+    "version": "11.3.7",
+    "license": "MIT",
+    "source": "git+https://github.com/fastify/fastify-websocket.git",
+    "tarball": "https://registry.npmjs.org/@fastify/websocket/-/websocket-11.3.7.tgz",
+    "integrity": "sha512-fkkS87CkAOY/MzvJrB94S729RxvIbLHXv2LNGkPifli4/q4IdeicpcFoxgJ3oVmIRVNSi4W6FZai5AmRhzhhTw==",
+    "notices": [
+      {
+        "name": "LICENSE",
+        "sha256": "ba9677e5a34c2738c26b36bb478f95e0369cac48fbe68a01a91fd5c7972f2043"
+      }
+    ]
+  },
+  {
+    "name": "@isaacs/nonrecursive-glob-match",
+    "version": "1.1.0",
+    "license": "BlueOak-1.0.0",
+    "tarball": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.0.tgz",
+    "integrity": "sha512-GPm/Dbvk5RLmhRnxXIa7nTpK0xtl4E0wj0MslsuNiJ1FIROU+2+9lgUC/dgF7Ey4QCWhfEsgxilMRMCdHPfDfw==",
+    "notices": [
+      {
+        "name": "LICENSE.md",
+        "sha256": "8a1af140fdfbf5afd3df27f7e662f989c5b963a300020dfafce42033cae9e004"
+      }
+    ]
+  },
+  {
+    "name": "@lukeed/ms",
+    "version": "2.0.2",
+    "license": "MIT",
+    "source": "lukeed/ms",
+    "tarball": "https://registry.npmjs.org/@lukeed/ms/-/ms-2.0.2.tgz",
+    "integrity": "sha512-9I2Zn6+NJLfaGoz9jN3lpwDgAYvfGeNYdbAIjJOqzs4Tpc+VU3Jqq4IofSUBKajiDS8k9fZIg18/z13mpk1bsA==",
+    "notices": [
+      {
+        "name": "license",
+        "sha256": "9a9edad7baae52622bddf3c15b2ef8a33d2c89f2d25408ad13e8a7481c6b0c97"
+      }
+    ]
+  },
+  {
+    "name": "@phc/format",
+    "version": "1.0.0",
+    "license": "MIT",
+    "source": "github:simonepri/phc-format",
+    "tarball": "https://registry.npmjs.org/@phc/format/-/format-1.0.0.tgz",
+    "integrity": "sha512-m7X9U6BG2+J+R1lSOdCiITLLrxm+cWlNI3HUFA92oLO77ObGNzaKdh8pMLqdZcshtkKuV84olNNXDfMc4FezBQ==",
+    "notices": [
+      {
+        "name": "license",
+        "sha256": "d46c1f48844edece7dc48e0ba4aa2ce8fa8ab78c7664b0310a9e7a98df262ba1"
+      }
+    ]
+  },
+  {
+    "name": "@pinojs/redact",
+    "version": "0.4.0",
+    "license": "MIT",
+    "source": "git+https://github.com/pinojs/redact.git",
+    "tarball": "https://registry.npmjs.org/@pinojs/redact/-/redact-0.4.0.tgz",
+    "integrity": "sha512-k2ENnmBugE/rzQfEcdWHcCY+/FM3VLzH9cYEsbdsoqrvzAKRhUZeRNhAZvB8OitQJ1TBed3yqWtdjzS6wJKBwg==",
+    "notices": [
+      {
+        "name": "LICENSE",
+        "sha256": "58d4023bfbed5fb530c5bb8d44641299eac62c850267415ec939cc42dea87e4f"
+      }
+    ]
+  },
+  {
+    "name": "abstract-logging",
+    "version": "2.0.1",
+    "license": "MIT",
+    "source": "git+https://github.com/jsumners/abstract-logging.git",
+    "tarball": "https://registry.npmjs.org/abstract-logging/-/abstract-logging-2.0.1.tgz",
+    "integrity": "sha512-2BjRTZxTPvheOvGbBslFSYOUkr+SjPtOnrLP33f+VIWLzezQpZcqVg7ja3L4dBXmzzgwT+a029jRx5PCi3JuiA==",
+    "notices": [
+      {
+        "name": "upstream supplemental license",
+        "sha256": "c696db0fa226b05b7a34220e9fd30af28d8e15379d9ba33c0f2ce1499465224a"
+      }
+    ]
+  },
+  {
+    "name": "ajv",
+    "version": "8.20.0",
+    "license": "MIT",
+    "source": "ajv-validator/ajv",
+    "tarball": "https://registry.npmjs.org/ajv/-/ajv-8.20.0.tgz",
+    "integrity": "sha512-Thbli+OlOj+iMPYFBVBfJ3OmCAnaSyNn4M1vz9T6Gka5Jt9ba/HIR56joy65tY6kx/FCF5VXNB819Y7/GUrBGA==",
+    "notices": [
+      {
+        "name": "LICENSE",
+        "sha256": "a05350a88e318e4f5f2c2a1ff1e2e88daa4dd38e6e78b71cccae422bdc762cc3"
+      }
+    ]
+  },
+  {
+    "name": "ajv-formats",
+    "version": "3.0.1",
+    "license": "MIT",
+    "source": "git+https://github.com/ajv-validator/ajv-formats.git",
+    "tarball": "https://registry.npmjs.org/ajv-formats/-/ajv-formats-3.0.1.tgz",
+    "integrity": "sha512-8iUql50EUR+uUcdRQ3HDqa6EVyo3docL8g5WJ3FNcWmu62IbkGUue/pEyLBW8VGKKucTPgqeks4fIU1DA4yowQ==",
+    "notices": [
+      {
+        "name": "LICENSE",
+        "sha256": "9df3bb69929a3b650ed73b3bfa1756725aaff0ac296461605753547004eafeaf"
+      }
+    ]
+  },
+  {
+    "name": "fast-uri",
+    "version": "3.1.9",
+    "license": "BSD-3-Clause",
+    "source": "git+https://github.com/fastify/fast-uri.git",
+    "tarball": "https://registry.npmjs.org/fast-uri/-/fast-uri-3.1.9.tgz",
+    "integrity": "sha512-hS/0Wt3Ya043oKXs0sIxrMpKQITXhMLIrVAKKXi4gozGC9v7YRWVnXIZzjNPTO02M9BdxLCWqK1yRXgNziVyJQ==",
+    "notices": [
+      {
+        "name": "LICENSE",
+        "sha256": "b010b0dfdfdb23d7396e03b82cd4621fc9bb8f95d6b0aea70b9c24e12074c786"
+      }
+    ]
+  },
+  {
+    "name": "argon2",
+    "version": "0.45.2",
+    "license": "MIT",
+    "source": "git+https://github.com/ranisalt/node-argon2.git",
+    "tarball": "https://registry.npmjs.org/argon2/-/argon2-0.45.2.tgz",
+    "integrity": "sha512-41gOiSQBpQf+7H7HyLZbUqRZxrNk5ps39TsJKILjWuOyAOialUkztuIVL/Y/l+n5iSA2C4/jFg3FUYso/cX7TA==",
+    "notices": [
+      {
+        "name": "argon2/LICENSE",
+        "sha256": "220f8736a89ff51c92ef3d497f413b48e6cf1df3d6278bc909c6308c78e1718e"
+      },
+      {
+        "name": "LICENSE",
+        "sha256": "ec63daa8f09b41da3bc6d1b2bae784941cdf0511715a006229117cabae8ed44a"
+      }
+    ]
+  },
+  {
+    "name": "atomic-sleep",
+    "version": "1.0.0",
+    "license": "MIT",
+    "source": "git+https://github.com/davidmarkclements/atomic-sleep.git",
+    "tarball": "https://registry.npmjs.org/atomic-sleep/-/atomic-sleep-1.0.0.tgz",
+    "integrity": "sha512-kNOjDqAh7px0XWNI+4QbzoiR/nTkHAWNud2uvnJquD1/x5a7EQZMJT0AczqK0Qn67oY/TTQ1LbUKajZpp3I9tQ==",
+    "notices": [
+      {
+        "name": "LICENSE",
+        "sha256": "8d58741278b289a7f4b6dde2d6273fca7711b9849452c477933d1cccd03db1e7"
+      }
+    ]
+  },
+  {
+    "name": "avvio",
+    "version": "9.3.1",
+    "license": "MIT",
+    "source": "git+https://github.com/fastify/avvio.git",
+    "tarball": "https://registry.npmjs.org/avvio/-/avvio-9.3.1.tgz",
+    "integrity": "sha512-QyTKW61/qlba+cUQBm/sT9X8lri4UdomqSDwCnrnj1IvLVDRRiXRkz4CgBRWB+/cmfC7SK5WQc8T1vSdGvaUcQ==",
+    "notices": [
+      {
+        "name": "LICENSE",
+        "sha256": "0dae13c0bb4d8c6dc73d7d49ddecdba7f56075975ffb2ee17050c63f3f3666f0"
+      }
+    ]
+  },
+  {
+    "name": "balanced-match",
+    "version": "4.0.4",
+    "license": "MIT",
+    "source": "git://github.com/juliangruber/balanced-match.git",
+    "tarball": "https://registry.npmjs.org/balanced-match/-/balanced-match-4.0.4.tgz",
+    "integrity": "sha512-BLrgEcRTwX2o6gGxGOCNyMvGSp35YofuYzw9h1IMTRmKqttAZZVU67bdb9Pr2vUHA8+j3i2tJfjO6C6+4myGTA==",
+    "notices": [
+      {
+        "name": "LICENSE.md",
+        "sha256": "d408f38ffa3355c5faec517153295338892eb0f1ea43f57874bb23c6075979b5"
+      }
+    ]
+  },
+  {
+    "name": "better-sqlite3",
+    "version": "13.2.0",
+    "license": "MIT",
+    "source": "git://github.com/WiseLibs/better-sqlite3.git",
+    "tarball": "https://registry.npmjs.org/better-sqlite3/-/better-sqlite3-13.2.0.tgz",
+    "integrity": "sha512-Z8Q/9x/uNyKxA1v4FNodyItRVRw1TeKBrmj32JhxhR0ceNcBY+wMobt/Bv7M7TzwPAXjnZRtNaEsATnUZSKWZQ==",
+    "notices": [
+      {
+        "name": "LICENSE",
+        "sha256": "09856b52897c91ab67e7456ef43067019f31dfd3b87fda72e655736b1ebdee55"
+      },
+      {
+        "name": "upstream supplemental license",
+        "sha256": "f858216e7352bb330daf332bc8b3d38503a7b6f3e732463ff2393d17583adb28"
+      }
+    ]
+  },
+  {
+    "name": "brace-expansion",
+    "version": "5.1.2",
+    "license": "MIT",
+    "source": "git+https://github.com/juliangruber/brace-expansion.git",
+    "tarball": "https://registry.npmjs.org/brace-expansion/-/brace-expansion-5.1.2.tgz",
+    "integrity": "sha512-ELhY3JEerIBbhgW+rh0/8glkZAaMqn1x3BAvp3yTULSEGozMK/5PT6WTdBgsdvJqwwmv7MAQNOydfYbvK1Vgfw==",
+    "notices": [
+      {
+        "name": "LICENSE",
+        "sha256": "9c63a23124d68cd30cd316a94a1a0bca34f032786df6df69fc4b5f136bac8d2e"
+      }
+    ]
+  },
+  {
+    "name": "content-disposition",
+    "version": "3.1.0",
+    "license": "MIT",
+    "source": "jshttp/content-disposition",
+    "tarball": "https://registry.npmjs.org/content-disposition/-/content-disposition-3.1.0.tgz",
+    "integrity": "sha512-6lwVDK9bsenmMu7hxcLuUiu+FzFBDAdfQR1LKbE+SCo7/Qfpm2NG8X9f8AJgumfoVID/4r1stSxcmCeiT7pfkQ==",
+    "notices": [
+      {
+        "name": "LICENSE",
+        "sha256": "bd47ce7b88c7759630d1e2b9fcfa170a0f1fde522be09e13fb1581a79d090400"
+      }
+    ]
+  },
+  {
+    "name": "cookie",
+    "version": "2.0.2",
+    "license": "MIT",
+    "source": "jshttp/cookie",
+    "tarball": "https://registry.npmjs.org/cookie/-/cookie-2.0.2.tgz",
+    "integrity": "sha512-SL0cVuEdETEp7pN0FuZb01toc3vnODEfVUCooxG1SJN0yIirh7JMb9X9bvfCFf0vzzbT68RdbKDHYTiWy7a7iw==",
+    "notices": [
+      {
+        "name": "LICENSE",
+        "sha256": "c02110eedc16c7114f1a9bdc026c65626ce1d9c7e27fd51a8e0feee8a48a6858"
+      }
+    ]
+  },
+  {
+    "name": "cross-env",
+    "version": "10.1.0",
+    "license": "MIT",
+    "source": "https://github.com/kentcdodds/cross-env.git",
+    "tarball": "https://registry.npmjs.org/cross-env/-/cross-env-10.1.0.tgz",
+    "integrity": "sha512-GsYosgnACZTADcmEyJctkJIoqAhHjttw7RsFrVoJNXbsWWqaq6Ym+7kZjq6mS45O0jij6vtiReppKQEtqWy6Dw==",
+    "notices": [
+      {
+        "name": "LICENSE",
+        "sha256": "4fd5a00dd96519f5015d7a749a8683d66d3b520deb84197c1debb0579c5dd749"
+      }
+    ]
+  },
+  {
+    "name": "cross-spawn",
+    "version": "7.1.2",
+    "license": "MIT",
+    "source": "git@github.com:moxystudio/node-cross-spawn.git",
+    "tarball": "https://registry.npmjs.org/cross-spawn/-/cross-spawn-7.1.2.tgz",
+    "integrity": "sha512-8BPK2r+sKWC8sDinRwLwrFMq2lXTBBwzYYEB9LiCznfMurOi4FOvQflq3XOLGG+HPdMSVpe+k/s96+AtDEOgPg==",
+    "notices": [
+      {
+        "name": "LICENSE",
+        "sha256": "aaa78451b6fecd1b9c4594c796c133c0e90cad100372ff8bc6de615e9ef9adf1"
+      }
+    ]
+  },
+  {
+    "name": "depd",
+    "version": "2.0.0",
+    "license": "MIT",
+    "source": "dougwilson/nodejs-depd",
+    "tarball": "https://registry.npmjs.org/depd/-/depd-2.0.0.tgz",
+    "integrity": "sha512-g7nH6P6dyDioJogAAGprGpCtVImJhpPk/roCzdb3fIh61/s/nPsfR6onyMwkCAR/OlC3yBC0lESvUoQEAssIrw==",
+    "notices": [
+      {
+        "name": "LICENSE",
+        "sha256": "bd134b41da59e452fb5a1d366b660886f741c87c2bf9428e93764c419fbc40f5"
+      }
+    ]
+  },
+  {
+    "name": "dequal",
+    "version": "2.0.3",
+    "license": "MIT",
+    "source": "lukeed/dequal",
+    "tarball": "https://registry.npmjs.org/dequal/-/dequal-2.0.3.tgz",
+    "integrity": "sha512-0je+qPKHEMohvfRTCEo3CrPG6cAzAYgmzKyxRiYSSDkS6eGJdyVJm7WaYA5ECaAD9wLB2T4EEeymA5aFVcYXCA==",
+    "notices": [
+      {
+        "name": "license",
+        "sha256": "306fa513e39b23a6e8747520de761809d206b99800ef41907b530226574c59ae"
+      }
+    ]
+  },
+  {
+    "name": "dotenv",
+    "version": "18.0.10",
+    "license": "BSD-2-Clause",
+    "source": "git://github.com/motdotla/dotenv.git",
+    "tarball": "https://registry.npmjs.org/dotenv/-/dotenv-18.0.10.tgz",
+    "integrity": "sha512-89FAA1xchzK2mxVWdr5F/0rldwiueXs6zJM86rO66EzekR1iBdiXRthyG+m5GvkJaFH3C2LESzamTkgndmLT2A==",
+    "notices": [
+      {
+        "name": "LICENSE",
+        "sha256": "74b629b24865e1e83c5277ee84590b7937644d6fd959d0c7bdce758676cd2ced"
+      }
+    ]
+  },
+  {
+    "name": "duplexify",
+    "version": "4.1.3",
+    "license": "MIT",
+    "source": "git://github.com/mafintosh/duplexify",
+    "tarball": "https://registry.npmjs.org/duplexify/-/duplexify-4.1.3.tgz",
+    "integrity": "sha512-M3BmBhwJRZsSx38lZyhE53Csddgzl5R7xGJNk7CVddZD6CcmwMCH8J+7AprIrQKH7TonKxaCjcv27Qmf+sQ+oA==",
+    "notices": [
+      {
+        "name": "LICENSE",
+        "sha256": "3fe8d55a98dbf260eace67c00cf9bc53edb46234e840098a0b93df3096b97fb6"
+      }
+    ]
+  },
+  {
+    "name": "end-of-stream",
+    "version": "1.4.5",
+    "license": "MIT",
+    "source": "git://github.com/mafintosh/end-of-stream.git",
+    "tarball": "https://registry.npmjs.org/end-of-stream/-/end-of-stream-1.4.5.tgz",
+    "integrity": "sha512-ooEGc6HP26xXq/N+GCGOT0JKCLDGrq2bQUZrQ7gyrJiZANJ/8YDTxTpQBXGMn+WbIQXNVpyWymm7KYVICQnyOg==",
+    "notices": [
+      {
+        "name": "LICENSE",
+        "sha256": "3fe8d55a98dbf260eace67c00cf9bc53edb46234e840098a0b93df3096b97fb6"
+      }
+    ]
+  },
+  {
+    "name": "escape-html",
+    "version": "1.0.3",
+    "license": "MIT",
+    "source": "component/escape-html",
+    "tarball": "https://registry.npmjs.org/escape-html/-/escape-html-1.0.3.tgz",
+    "integrity": "sha512-NiSupZ4OeuGwr68lGIeym/ksIZMJodUGOSCZ/FSnTxcrekbvqrgdUxlJOMpijaKZVjAJrWrGs/6Jy8OMuyj9ow==",
+    "notices": [
+      {
+        "name": "LICENSE",
+        "sha256": "255aa557a1f55224ce522f311629c0bf20854740a67955cefd798fbd1d3d1ded"
+      }
+    ]
+  },
+  {
+    "name": "fast-decode-uri-component",
+    "version": "1.0.1",
+    "license": "MIT",
+    "source": "git+https://github.com/delvedor/fast-decode-uri-component.git",
+    "tarball": "https://registry.npmjs.org/fast-decode-uri-component/-/fast-decode-uri-component-1.0.1.tgz",
+    "integrity": "sha512-WKgKWg5eUxvRZGwW8FvfbaH7AXSh2cL+3j5fMGzUMCxWBJ3dV3a7Wz8y2f/uQ0e3B6WmodD3oS54jTQ9HVTIIg==",
+    "notices": [
+      {
+        "name": "LICENSE",
+        "sha256": "27384b39baee4b476fb876670a75f282286fa55658bf0db14639621dd3801c9a"
+      }
+    ]
+  },
+  {
+    "name": "fast-deep-equal",
+    "version": "3.1.3",
+    "license": "MIT",
+    "source": "git+https://github.com/epoberezkin/fast-deep-equal.git",
+    "tarball": "https://registry.npmjs.org/fast-deep-equal/-/fast-deep-equal-3.1.3.tgz",
+    "integrity": "sha512-f3qQ9oQy9j2AhBe/H9VC91wLmKBCCU/gDOnKNAYG5hswO7BLKj09Hc5HYNz9cGI++xlpDCIgDaitVs03ATR84Q==",
+    "notices": [
+      {
+        "name": "LICENSE",
+        "sha256": "7bf9b2de73a6b356761c948d0e9eeb4be6c1270bd04c79cd489c1e400ffdfc1a"
+      }
+    ]
+  },
+  {
+    "name": "fast-json-stringify",
+    "version": "7.3.11",
+    "license": "MIT",
+    "source": "git+https://github.com/fastify/fast-json-stringify.git",
+    "tarball": "https://registry.npmjs.org/fast-json-stringify/-/fast-json-stringify-7.3.11.tgz",
+    "integrity": "sha512-01gcb7fkqs9va8VKLcCPuQRr9cLULGPkm+0YSHg6L7+J5agcqG5IVOfeo9rhS7va/gqNR8w0ljpd6vmJwNhRIQ==",
+    "notices": [
+      {
+        "name": "LICENSE",
+        "sha256": "b08de5bb7b21f44a8358edf74febe50c75ef2a1e5470e06c8919eb934cba067c"
+      }
+    ]
+  },
+  {
+    "name": "fast-querystring",
+    "version": "1.1.2",
+    "license": "MIT",
+    "source": "git+https://github.com/anonrig/fast-querystring.git",
+    "tarball": "https://registry.npmjs.org/fast-querystring/-/fast-querystring-1.1.2.tgz",
+    "integrity": "sha512-g6KuKWmFXc0fID8WWH0jit4g0AGBoJhCkJMb1RmbsSEUNvQ+ZC8D6CUZ+GtF8nMzSPXnhiePyyqqipzNNEnHjg==",
+    "notices": [
+      {
+        "name": "LICENSE",
+        "sha256": "4f8cf48502224399442f7eadd8620d96ef18125f9beb4949c53084ab3b05a4d4"
+      }
+    ]
+  },
+  {
+    "name": "fast-uri",
+    "version": "4.2.4",
+    "license": "BSD-3-Clause",
+    "source": "git+https://github.com/fastify/fast-uri.git",
+    "tarball": "https://registry.npmjs.org/fast-uri/-/fast-uri-4.2.4.tgz",
+    "integrity": "sha512-ARrctoImibWG27hlPe0Gc93d6HwZBYipqd9QhnXyYzS101vKmqx2J/1R8kzhnnYTph0umtJqu9rqIuYtVDaAOg==",
+    "notices": [
+      {
+        "name": "LICENSE",
+        "sha256": "b010b0dfdfdb23d7396e03b82cd4621fc9bb8f95d6b0aea70b9c24e12074c786"
+      }
+    ]
+  },
+  {
+    "name": "fastify",
+    "version": "5.12.8",
+    "license": "MIT",
+    "source": "git+https://github.com/fastify/fastify.git",
+    "tarball": "https://registry.npmjs.org/fastify/-/fastify-5.12.8.tgz",
+    "integrity": "sha512-moP8exb2sCHLUbJkwp+I6C0padhy4D8lp0SdmzY7HhSdZuqm7O/u3o2aq7u8okaQ//33QDzj3G/u+FsSdB8Qzw==",
+    "notices": [
+      {
+        "name": "LICENSE",
+        "sha256": "23c91863859171455a536380991b4160fee4e19e2d8dc353ecf7143cc4e53ca2"
+      }
+    ]
+  },
+  {
+    "name": "fastify-plugin",
+    "version": "6.0.1",
+    "license": "MIT",
+    "source": "git+https://github.com/fastify/fastify-plugin.git",
+    "tarball": "https://registry.npmjs.org/fastify-plugin/-/fastify-plugin-6.0.1.tgz",
+    "integrity": "sha512-4wW4RxSmvPXLrh5mgQEiu43qU3bw44N2ss4FTkTkQIbprUhE+/s43QX0j/ttcztdWK7PEkHqVthdc5GdEGDvjA==",
+    "notices": [
+      {
+        "name": "LICENSE",
+        "sha256": "ba9677e5a34c2738c26b36bb478f95e0369cac48fbe68a01a91fd5c7972f2043"
+      }
+    ]
+  },
+  {
+    "name": "fastq",
+    "version": "1.20.3",
+    "license": "ISC",
+    "source": "git+https://github.com/mcollina/fastq.git",
+    "tarball": "https://registry.npmjs.org/fastq/-/fastq-1.20.3.tgz",
+    "integrity": "sha512-XKv5nnLs6nLF71NgiKJLIZFLkPyIEuOselLG7ujZnGrRfQK8HpvY+WqKhAJUAdLomwVHErVS4LfxFlPq0/FTAw==",
+    "notices": [
+      {
+        "name": "LICENSE",
+        "sha256": "c3367f6d01a79d368fc4fbb41b3615fcd92f243d6597ab96742f6f976f9325af"
+      }
+    ]
+  },
+  {
+    "name": "find-my-way",
+    "version": "9.10.2",
+    "license": "MIT",
+    "source": "git+https://github.com/delvedor/find-my-way.git",
+    "tarball": "https://registry.npmjs.org/find-my-way/-/find-my-way-9.10.2.tgz",
+    "integrity": "sha512-gbLMuTm2FV5QiRh/eM0uhL4nyOvbSqqa2K3mASAtkIqxvY8ZmoLOCLMd2syLWT/SyhrvOR7GPxOKj/kcV6o8bg==",
+    "notices": [
+      {
+        "name": "LICENSE",
+        "sha256": "693f9539655acc1847add1ccd364312ba570bf8ce84706b6059e7e0b5ceb90e6"
+      }
+    ]
+  },
+  {
+    "name": "glob",
+    "version": "14.0.7",
+    "license": "BlueOak-1.0.0",
+    "source": "git@github.com:isaacs/node-glob.git",
+    "tarball": "https://registry.npmjs.org/glob/-/glob-14.0.7.tgz",
+    "integrity": "sha512-ob8P0VbyEjcLG2ycNYmzYhZj65kkcN5b7tt5moGhTq3rkXtuU8MB+i0GIzPtLnSHVF2DkK4M+nQRojDvsOGVJw==",
+    "notices": [
+      {
+        "name": "LICENSE.md",
+        "sha256": "a49c9ba464796f65b59fca3f1e6ca40912df1e859f575383223f7ec6c5baae09"
+      }
+    ]
+  },
+  {
+    "name": "helmet",
+    "version": "8.3.0",
+    "license": "MIT",
+    "source": "git://github.com/helmetjs/helmet.git",
+    "tarball": "https://registry.npmjs.org/helmet/-/helmet-8.3.0.tgz",
+    "integrity": "sha512-Qgpiaws3Sm30Av8Eah6sjMCZZwjlBu+E68rhpCWBshY1lb09HtLwj5GviX0OyQIn+ulUS0iX0AxN5n3tLZzz1w==",
+    "notices": [
+      {
+        "name": "LICENSE",
+        "sha256": "dd282ebd50392cbba041f6f5a4766a28f01a4ee89ea237cd7a7badc3d7871dc8"
+      }
+    ]
+  },
+  {
+    "name": "http-errors",
+    "version": "2.0.1",
+    "license": "MIT",
+    "source": "jshttp/http-errors",
+    "tarball": "https://registry.npmjs.org/http-errors/-/http-errors-2.0.1.tgz",
+    "integrity": "sha512-4FbRdAX+bSdmo4AUFuS0WNiPz8NgFt+r8ThgNWmlrjQjt1Q7ZR9+zTlce2859x4KSXrwIsaeTqDoKQmtP8pLmQ==",
+    "notices": [
+      {
+        "name": "LICENSE",
+        "sha256": "dcb94ff9b1e037a847bc20589dc81a1066d041fd4c16deb18b0fa968c66cf395"
+      }
+    ]
+  },
+  {
+    "name": "inherits",
+    "version": "2.0.4",
+    "license": "ISC",
+    "source": "git://github.com/isaacs/inherits",
+    "tarball": "https://registry.npmjs.org/inherits/-/inherits-2.0.4.tgz",
+    "integrity": "sha512-k/vGaX4/Yla3WzyMCvTQOXYeIHvqOKtnqBduzTHpzpQZzAskKMhZ2K+EnBiSM9zGSoIFeMpXKxa4dYeZIQqewQ==",
+    "notices": [
+      {
+        "name": "LICENSE",
+        "sha256": "5ffe28e7ade7d8f10d85d5337a73fd793dac5c462fb9a28fbf8c5046c7fbca3b"
+      }
+    ]
+  },
+  {
+    "name": "ip-address",
+    "version": "10.7.7",
+    "license": "MIT",
+    "source": "https://github.com/beaugunderson/ip-address.git",
+    "tarball": "https://registry.npmjs.org/ip-address/-/ip-address-10.7.7.tgz",
+    "integrity": "sha512-He15rAs4jip5AEAz7XM9L+S6Y8LBMIDj6YewbYuJfmDnOCKWb+3TLOGnHFBTAIW7wpm5ohtZ+Xyo5PEaG+O2vQ==",
+    "notices": [
+      {
+        "name": "LICENSE",
+        "sha256": "f8d791359a50cbcac82c29cb7b0b1b889b28be76fdd35b8ee33f0f7c8704702a"
+      }
+    ]
+  },
+  {
+    "name": "ipaddr.js",
+    "version": "2.5.0",
+    "license": "MIT",
+    "source": "git+https://github.com/whitequark/ipaddr.js.git",
+    "tarball": "https://registry.npmjs.org/ipaddr.js/-/ipaddr.js-2.5.0.tgz",
+    "integrity": "sha512-aq+t5NAc+cS6rZQQVWC2x98CPqGtKKTMDd4Gaodv0wShnItdKg/51djkGJ1hqH+Oy0ivDftCbSLCQob8zso01w==",
+    "notices": [
+      {
+        "name": "LICENSE",
+        "sha256": "62568a2d1337b77171ecca9db10579163446de1ba6151678e81f06cdc199971b"
+      }
+    ]
+  },
+  {
+    "name": "isexe",
+    "version": "2.0.0",
+    "license": "ISC",
+    "source": "git+https://github.com/isaacs/isexe.git",
+    "tarball": "https://registry.npmjs.org/isexe/-/isexe-2.0.0.tgz",
+    "integrity": "sha512-RHxMLp9lnKHGHRng9QFhRCMbYAcVpn69smSGcq3f36xjgVVWThj4qqLbTLlq7Ssj8B+fIQ1EuCEGI2lKsyQeIw==",
+    "notices": [
+      {
+        "name": "LICENSE",
+        "sha256": "4ec3d4c66cd87f5c8d8ad911b10f99bf27cb00cdfcff82621956e379186b016b"
+      }
+    ]
+  },
+  {
+    "name": "json-schema-ref-resolver",
+    "version": "3.0.1",
+    "license": "MIT",
+    "source": "git+https://github.com/fastify/json-schema-ref-resolver.git",
+    "tarball": "https://registry.npmjs.org/json-schema-ref-resolver/-/json-schema-ref-resolver-3.0.1.tgz",
+    "integrity": "sha512-w+HwgljXpVwZ3IidoUR1qPZxSOQ+NRQWuVe6a5pe8XbHsNZE4UAwVPUvzZagn7yBKbJtt6UJnRFYbNTRPZI45Q==",
+    "notices": [
+      {
+        "name": "LICENSE",
+        "sha256": "8550e7875f553e746be4b2ab732c1574bae2c5bb01cbdbd7423665fcf1c10076"
+      }
+    ]
+  },
+  {
+    "name": "json-schema-traverse",
+    "version": "1.0.0",
+    "license": "MIT",
+    "source": "git+https://github.com/epoberezkin/json-schema-traverse.git",
+    "tarball": "https://registry.npmjs.org/json-schema-traverse/-/json-schema-traverse-1.0.0.tgz",
+    "integrity": "sha512-NM8/P9n3XjXhIZn1lLhkFaACTOURQXjWhV4BA/RnOv8xvgqtqpAX9IO4mRQxSx1Rlo4tqzeqb0sOlruaOy3dug==",
+    "notices": [
+      {
+        "name": "LICENSE",
+        "sha256": "7bf9b2de73a6b356761c948d0e9eeb4be6c1270bd04c79cd489c1e400ffdfc1a"
+      }
+    ]
+  },
+  {
+    "name": "light-my-request",
+    "version": "6.8.1",
+    "license": "BSD-3-Clause",
+    "source": "git+https://github.com/fastify/light-my-request.git",
+    "tarball": "https://registry.npmjs.org/light-my-request/-/light-my-request-6.8.1.tgz",
+    "integrity": "sha512-20biUK0HAIPG9BZOK3/4s8uVAkAoi1+qW55lciHZCR0puTWipBgyMPEUjqXDWLjsZeqfO6DGsuwW5eyfsTGtyg==",
+    "notices": [
+      {
+        "name": "LICENSE",
+        "sha256": "a46f56efbbd8ee5b8f80c8e60b3340f253714e010803b2671180f860222e1317"
+      }
+    ]
+  },
+  {
+    "name": "lru-cache",
+    "version": "11.5.4",
+    "license": "BlueOak-1.0.0",
+    "source": "git+ssh://git@github.com/isaacs/node-lru-cache.git",
+    "tarball": "https://registry.npmjs.org/lru-cache/-/lru-cache-11.5.4.tgz",
+    "integrity": "sha512-B8nJCTi8JuSaDBg0tBdnImV6j5O2CXaqKfdj24ZTCFbyivN8KZ2Z+RL3aHjwJAfLutD9cNnObG4SIgW4gMufiw==",
+    "notices": [
+      {
+        "name": "LICENSE.md",
+        "sha256": "8a1af140fdfbf5afd3df27f7e662f989c5b963a300020dfafce42033cae9e004"
+      }
+    ]
+  },
+  {
+    "name": "mime",
+    "version": "3.0.0",
+    "license": "MIT",
+    "source": "https://github.com/broofa/mime",
+    "tarball": "https://registry.npmjs.org/mime/-/mime-3.0.0.tgz",
+    "integrity": "sha512-jSCU7/VB1loIWBZe14aEYHU/+1UMEHoaO7qxCOVJOw9GgH72VAWppxNcjU+x9a2k3GSIBXNKxXQFqRvvZ7vr3A==",
+    "notices": [
+      {
+        "name": "LICENSE",
+        "sha256": "8f2658c03422c408b2b2ce4d151decc3b1a6fd3d86e5ca9433777bccdcdf75a2"
+      }
+    ]
+  },
+  {
+    "name": "minimatch",
+    "version": "11.0.9",
+    "license": "BlueOak-1.0.0",
+    "source": "git+ssh://git@github.com/isaacs/minimatch.git",
+    "tarball": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.9.tgz",
+    "integrity": "sha512-KCFkfyjqerNlSstjlhIGNXIKZGA/6O4V4RlhZ+Dsr621SPPw0mzlypE9D9ZOoPiVefHID+j7/XuMMlqfD/F60Q==",
+    "notices": [
+      {
+        "name": "LICENSE.md",
+        "sha256": "2c7c5d22ed5a8ee968c64757710979afcd77438c48b4a265b94e615babd8a901"
+      }
+    ]
+  },
+  {
+    "name": "minipass",
+    "version": "7.1.3",
+    "license": "BlueOak-1.0.0",
+    "source": "https://github.com/isaacs/minipass",
+    "tarball": "https://registry.npmjs.org/minipass/-/minipass-7.1.3.tgz",
+    "integrity": "sha512-tEBHqDnIoM/1rXME1zgka9g6Q2lcoCkxHLuc7ODJ5BxbP5d4c2Z5cGgtXAku59200Cx7diuHTOYfSBD8n6mm8A==",
+    "notices": [
+      {
+        "name": "LICENSE.md",
+        "sha256": "8a1af140fdfbf5afd3df27f7e662f989c5b963a300020dfafce42033cae9e004"
+      }
+    ]
+  },
+  {
+    "name": "node-addon-api",
+    "version": "8.9.2",
+    "license": "MIT",
+    "source": "git://github.com/nodejs/node-addon-api.git",
+    "tarball": "https://registry.npmjs.org/node-addon-api/-/node-addon-api-8.9.2.tgz",
+    "integrity": "sha512-VijLXbi3UACN69I0JVXJsX4tjACjNoQDgv2gTF6sx2wWEi8tkSg2eX8p5gSIFi8z2+DL3oHmY6OyKce38SDolg==",
+    "notices": [
+      {
+        "name": "LICENSE.md",
+        "sha256": "89024017b88a9f2b763f79b941a4f2db3b4428edfcacdc0b23866b2da633ad0c"
+      }
+    ]
+  },
+  {
+    "name": "node-gyp-build",
+    "version": "4.8.4",
+    "license": "MIT",
+    "source": "https://github.com/prebuild/node-gyp-build.git",
+    "tarball": "https://registry.npmjs.org/node-gyp-build/-/node-gyp-build-4.8.4.tgz",
+    "integrity": "sha512-LA4ZjwlnUblHVgq0oBF3Jl/6h/Nvs5fzBLwdEF4nuxnFdsfajde4WfxtJr3CaiH+F6ewcIB/q4jQ4UzPyid+CQ==",
+    "notices": [
+      {
+        "name": "LICENSE",
+        "sha256": "7b3638496004b2daed183a91c4ba45d3ef6331db6c9d0eb1dd882a505630c172"
+      }
+    ]
+  },
+  {
+    "name": "on-exit-leak-free",
+    "version": "2.1.2",
+    "license": "MIT",
+    "source": "git+https://github.com/mcollina/on-exit-or-gc.git",
+    "tarball": "https://registry.npmjs.org/on-exit-leak-free/-/on-exit-leak-free-2.1.2.tgz",
+    "integrity": "sha512-0eJJY6hXLGf1udHwfNftBqH+g73EU4B504nZeKpz1sYRKafAghwxEJunB2O7rDZkL4PGfsMVnTXZ2EjibbqcsA==",
+    "notices": [
+      {
+        "name": "LICENSE",
+        "sha256": "47404ffc18f1267832bc0623857871de5a3a93ebb19693f5e1b963af91fab54b"
+      }
+    ]
+  },
+  {
+    "name": "once",
+    "version": "1.4.0",
+    "license": "ISC",
+    "source": "git://github.com/isaacs/once",
+    "tarball": "https://registry.npmjs.org/once/-/once-1.4.0.tgz",
+    "integrity": "sha512-lNaJgI+2Q5URQBkccEKHTQOPaXdUxnZZElQTZY0MFUAuaEqe1E+Nyvgdz/aIyNi6Z9MzO5dv1H8n58/GELp3+w==",
+    "notices": [
+      {
+        "name": "LICENSE",
+        "sha256": "4ec3d4c66cd87f5c8d8ad911b10f99bf27cb00cdfcff82621956e379186b016b"
+      }
+    ]
+  },
+  {
+    "name": "path-key",
+    "version": "3.1.1",
+    "license": "MIT",
+    "source": "sindresorhus/path-key",
+    "tarball": "https://registry.npmjs.org/path-key/-/path-key-3.1.1.tgz",
+    "integrity": "sha512-ojmeN0qd+y0jszEtoY48r0Peq5dwMEkIlCOu6Q5f41lfkswXuKtYrhgoTpLnyIcHm24Uhqx+5Tqm2InSwLhE6Q==",
+    "notices": [
+      {
+        "name": "license",
+        "sha256": "48da2f39e100d4085767e94966b43f4fa95ff6a0698fba57ed460914e35f94a0"
+      }
+    ]
+  },
+  {
+    "name": "path-scurry",
+    "version": "3.0.3",
+    "license": "BlueOak-1.0.0",
+    "source": "git+https://github.com/isaacs/path-scurry",
+    "tarball": "https://registry.npmjs.org/path-scurry/-/path-scurry-3.0.3.tgz",
+    "integrity": "sha512-Ie3c3F+7WJOUCr0r8V8uEunY5Sj4PGFDoBZvFw7JmHJs/+H5GZK+GsIM8tHMcZy7c27Zj+U1NOcVzqlC7tBJpg==",
+    "notices": [
+      {
+        "name": "LICENSE.md",
+        "sha256": "8a1af140fdfbf5afd3df27f7e662f989c5b963a300020dfafce42033cae9e004"
+      }
+    ]
+  },
+  {
+    "name": "pino",
+    "version": "10.4.0",
+    "license": "MIT",
+    "source": "git+https://github.com/pinojs/pino.git",
+    "tarball": "https://registry.npmjs.org/pino/-/pino-10.4.0.tgz",
+    "integrity": "sha512-bk1ZMTwG/Vymx+zPoa28MhNzucFvXJWp3csrSuxuHPSMeUettaCoQ5Jvg07mtC4JGNpcfTwz41oVCnNgBK9+vA==",
+    "notices": [
+      {
+        "name": "LICENSE",
+        "sha256": "03ebd87bfc3fde763e4d698939097903a202163f3365d92d2031a4e63e0c5487"
+      }
+    ]
+  },
+  {
+    "name": "pino-abstract-transport",
+    "version": "3.0.0",
+    "license": "MIT",
+    "source": "git+https://github.com/pinojs/pino-abstract-transport.git",
+    "tarball": "https://registry.npmjs.org/pino-abstract-transport/-/pino-abstract-transport-3.0.0.tgz",
+    "integrity": "sha512-wlfUczU+n7Hy/Ha5j9a/gZNy7We5+cXp8YL+X+PG8S0KXxw7n/JXA3c46Y0zQznIJ83URJiwy7Lh56WLokNuxg==",
+    "notices": [
+      {
+        "name": "LICENSE",
+        "sha256": "31f005ecff86a12a1351f4c2cb1133267c0b152546b08cd6fa4bdeb1943e00cd"
+      }
+    ]
+  },
+  {
+    "name": "pino-std-serializers",
+    "version": "7.1.0",
+    "license": "MIT",
+    "source": "git+ssh://git@github.com/pinojs/pino-std-serializers.git",
+    "tarball": "https://registry.npmjs.org/pino-std-serializers/-/pino-std-serializers-7.1.0.tgz",
+    "integrity": "sha512-BndPH67/JxGExRgiX1dX0w1FvZck5Wa4aal9198SrRhZjH3GxKQUKIBnYJTdj2HDN3UQAS06HlfcSbQj2OHmaw==",
+    "notices": [
+      {
+        "name": "LICENSE",
+        "sha256": "6206673d24786f09656f7a480b7c50af289e9690963aaa135af5b626de5250df"
+      }
+    ]
+  },
+  {
+    "name": "process-warning",
+    "version": "5.1.1",
+    "license": "MIT",
+    "source": "git+https://github.com/fastify/process-warning.git",
+    "tarball": "https://registry.npmjs.org/process-warning/-/process-warning-5.1.1.tgz",
+    "integrity": "sha512-oCkNVj4OKnKEcocVBcDfiIugN1/cE6rgfT3nCtzeqZPA8+rIxMaQ0xXzIkGP8Gj2qUaP1UR7uhJ1VD8lUCpzCg==",
+    "notices": [
+      {
+        "name": "LICENSE",
+        "sha256": "8d3c1dd501e056405ab56f4ad87b987070d55d1fe814616584ec2360045f9017"
+      }
+    ]
+  },
+  {
+    "name": "quick-format-unescaped",
+    "version": "4.0.4",
+    "license": "MIT",
+    "source": "git+https://github.com/davidmarkclements/quick-format.git",
+    "tarball": "https://registry.npmjs.org/quick-format-unescaped/-/quick-format-unescaped-4.0.4.tgz",
+    "integrity": "sha512-tYC1Q1hgyRuHgloV/YXs2w15unPVh8qfu/qCTfhTYamaw7fyhumKa2yGpdSo87vY32rIclj+4fWYQXUMs9EHvg==",
+    "notices": [
+      {
+        "name": "LICENSE",
+        "sha256": "5ac141bfc70bec8f40838502436bfcb85e3f4c24377e41b9ddef07bdd6aa51bc"
+      }
+    ]
+  },
+  {
+    "name": "readable-stream",
+    "version": "3.6.2",
+    "license": "MIT",
+    "source": "git://github.com/nodejs/readable-stream",
+    "tarball": "https://registry.npmjs.org/readable-stream/-/readable-stream-3.6.2.tgz",
+    "integrity": "sha512-9u/sniCrY3D5WdsERHzHE4G2YCXqoG5FTHUiCC4SIbr6XcLZBY05ya9EKjYek9O5xOAwjGq+1JdGBAS7Q9ScoA==",
+    "notices": [
+      {
+        "name": "LICENSE",
+        "sha256": "ec62dc96da0099b87f4511736c87309335527fb7031639493e06c95728dc8c54"
+      }
+    ]
+  },
+  {
+    "name": "real-require",
+    "version": "1.0.0",
+    "license": "MIT",
+    "source": "git+https://github.com/pinojs/real-require.git",
+    "tarball": "https://registry.npmjs.org/real-require/-/real-require-1.0.0.tgz",
+    "integrity": "sha512-P4nbQYQfePJxRSmY+v/KINxVucm4NF3p3s7pJveMTtom52FR4YGltUQLB8idDXwDDWW+eYrWDFbuzUnjoWHF7g==",
+    "notices": [
+      {
+        "name": "LICENSE.md",
+        "sha256": "cbf263504e800cf09f99962cce8497b76eef79c3526bca434b90c3ef4c17220d"
+      }
+    ]
+  },
+  {
+    "name": "require-from-string",
+    "version": "2.0.2",
+    "license": "MIT",
+    "source": "floatdrop/require-from-string",
+    "tarball": "https://registry.npmjs.org/require-from-string/-/require-from-string-2.0.2.tgz",
+    "integrity": "sha512-Xf0nWe6RseziFMu+Ap9biiUbmplq6S9/p+7w7YXP/JBHhrUDDUhwa+vANyubuqfZWTveU//DYVGsDG7RKL/vEw==",
+    "notices": [
+      {
+        "name": "license",
+        "sha256": "6ee0feb1f6ef996ff5a68600f8cf98909cf412d39ef3cdceaefd87d636fa1b7f"
+      }
+    ]
+  },
+  {
+    "name": "ret",
+    "version": "0.5.1",
+    "license": "MIT",
+    "source": "git://github.com/fent/ret.js.git",
+    "tarball": "https://registry.npmjs.org/ret/-/ret-0.5.1.tgz",
+    "integrity": "sha512-Z/nyvABwcRnRD2mMP7Kz6G1dFZZqX1mNErOnxF42OCQKE07b9k9hK9SQxHL3LFEZUdzQaLM4dId1E/E6Vm4WhA==",
+    "notices": [
+      {
+        "name": "LICENSE",
+        "sha256": "bfc2c678db20d806b3787956f607a1509da5fca45b4d40a97c671cbee737159d"
+      }
+    ]
+  },
+  {
+    "name": "reusify",
+    "version": "1.1.0",
+    "license": "MIT",
+    "source": "git+https://github.com/mcollina/reusify.git",
+    "tarball": "https://registry.npmjs.org/reusify/-/reusify-1.1.0.tgz",
+    "integrity": "sha512-g6QUff04oZpHs0eG5p83rFLhHeV00ug/Yf9nZM6fLeUrPguBTkTQOdpAWWspMh55TZfVQDPaN3NQJfbVRAxdIw==",
+    "notices": [
+      {
+        "name": "LICENSE",
+        "sha256": "93a1506953b08ad4874e1cc0971a1d2ac387ca510da91e4d05e460a6c4966fa3"
+      }
+    ]
+  },
+  {
+    "name": "rfdc",
+    "version": "1.4.1",
+    "license": "MIT",
+    "source": "git+https://github.com/davidmarkclements/rfdc.git",
+    "tarball": "https://registry.npmjs.org/rfdc/-/rfdc-1.4.1.tgz",
+    "integrity": "sha512-q1b3N5QkRUWUl7iyylaaj3kOpIT0N2i9MqIEQXP73GVsN9cw3fdx8X63cEmWhJGi2PPCF23Ijp7ktmd39rawIA==",
+    "notices": [
+      {
+        "name": "LICENSE",
+        "sha256": "1ce941682a96c7b898ecd125d0f2e22319758ea6f3adbf498a65d649b0f3f7dd"
+      }
+    ]
+  },
+  {
+    "name": "safe-buffer",
+    "version": "5.2.1",
+    "license": "MIT",
+    "source": "git://github.com/feross/safe-buffer.git",
+    "tarball": "https://registry.npmjs.org/safe-buffer/-/safe-buffer-5.2.1.tgz",
+    "integrity": "sha512-rp3So07KcdmmKbGvgaNxQSJr7bGVSVk5S9Eq1F+ppbRo70+YeaDxkw5Dd8NPN+GD6bjnYm2VuPuCXmpuYvmCXQ==",
+    "notices": [
+      {
+        "name": "LICENSE",
+        "sha256": "c7cc929b57080f4b9d0c6cf57669f0463fc5b39906344dfc8d3bc43426b30eac"
+      }
+    ]
+  },
+  {
+    "name": "safe-regex2",
+    "version": "5.1.2",
+    "license": "MIT",
+    "source": "git+https://github.com/fastify/safe-regex2.git",
+    "tarball": "https://registry.npmjs.org/safe-regex2/-/safe-regex2-5.1.2.tgz",
+    "integrity": "sha512-tAtCGFPPP02VroDVzp4daGi6bC7jWG+41D47GKf18FeH/ubvKQHT9VmhAkvtjNOmJwqtApzWeUpEhkyEYULvmw==",
+    "notices": [
+      {
+        "name": "LICENSE",
+        "sha256": "3871c31d0cc373951d836b8bb97275a2227f8af7464df7c51bc3f98769b87653"
+      }
+    ]
+  },
+  {
+    "name": "safe-stable-stringify",
+    "version": "2.5.0",
+    "license": "MIT",
+    "source": "git+https://github.com/BridgeAR/safe-stable-stringify.git",
+    "tarball": "https://registry.npmjs.org/safe-stable-stringify/-/safe-stable-stringify-2.5.0.tgz",
+    "integrity": "sha512-b3rppTKm9T+PsVCBEOUR46GWI7fdOs00VKZ1+9c1EWDaDMvjQc6tUwuFyIprgGgTcWoVHSKrU8H31ZHA2e0RHA==",
+    "notices": [
+      {
+        "name": "LICENSE",
+        "sha256": "3a6d6de49d284a36c5d271ef0e62eca1838cc460dd7630e3f2c347c8f5b2232a"
+      }
+    ]
+  },
+  {
+    "name": "secure-json-parse",
+    "version": "4.1.1",
+    "license": "BSD-3-Clause",
+    "source": "git+https://github.com/fastify/secure-json-parse.git",
+    "tarball": "https://registry.npmjs.org/secure-json-parse/-/secure-json-parse-4.1.1.tgz",
+    "integrity": "sha512-lnd81MQEZKjhW/Gd2TQqdd4XP6QYNdDW/EP+I7nTrFHP9y2LmaGPIHk9xsnzcOiEr1c39c/e84xFgGviQKBTRw==",
+    "notices": [
+      {
+        "name": "LICENSE",
+        "sha256": "354dacd69de5070d69b2e4c5598bd1f51d980775422c3ee663160f9da88ebf63"
+      }
+    ]
+  },
+  {
+    "name": "semver",
+    "version": "7.8.6",
+    "license": "ISC",
+    "source": "git+https://github.com/npm/node-semver.git",
+    "tarball": "https://registry.npmjs.org/semver/-/semver-7.8.6.tgz",
+    "integrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==",
+    "notices": [
+      {
+        "name": "LICENSE",
+        "sha256": "4ec3d4c66cd87f5c8d8ad911b10f99bf27cb00cdfcff82621956e379186b016b"
+      }
+    ]
+  },
+  {
+    "name": "set-cookie-parser",
+    "version": "3.2.3",
+    "license": "MIT",
+    "source": "nfriedly/set-cookie-parser",
+    "tarball": "https://registry.npmjs.org/set-cookie-parser/-/set-cookie-parser-3.2.3.tgz",
+    "integrity": "sha512-bDO7NdAkLprNt3BNl3LAh0oVnOS5+WspzxOxiboo7vRIyTqj2pvFmNWYEFynSGQgpJ+7yG/9nc/aSG20UDBUpg==",
+    "notices": [
+      {
+        "name": "LICENSE",
+        "sha256": "c5c6c5183a789d122f267c405f685037efb87e27fcde28ab1dd7378a2d2f5962"
+      }
+    ]
+  },
+  {
+    "name": "setprototypeof",
+    "version": "1.2.0",
+    "license": "ISC",
+    "source": "https://github.com/wesleytodd/setprototypeof.git",
+    "tarball": "https://registry.npmjs.org/setprototypeof/-/setprototypeof-1.2.0.tgz",
+    "integrity": "sha512-E5LDX7Wrp85Kil5bhZv46j8jOeboKq5JMmYM3gVGdGH8xFpPWXUMsNrlODCrkoxMEeNi/XZIwuRvY4XNwYMJpw==",
+    "notices": [
+      {
+        "name": "LICENSE",
+        "sha256": "76d6d1ea0c268da37dd3c961b4fcfb23dee8417fff9e8786d4d44c585b781b69"
+      }
+    ]
+  },
+  {
+    "name": "shebang-command",
+    "version": "2.0.0",
+    "license": "MIT",
+    "source": "kevva/shebang-command",
+    "tarball": "https://registry.npmjs.org/shebang-command/-/shebang-command-2.0.0.tgz",
+    "integrity": "sha512-kHxr2zZpYtdmrN1qDjrrX/Z1rR1kG8Dx+gkpK1G4eXmvXswmcE1hTWBWYUzlraYw1/yZp6YuDY77YtvbN0dmDA==",
+    "notices": [
+      {
+        "name": "license",
+        "sha256": "69dee148a2cc470554dfa7142e830662062394d0fe67cddd379aba90dc60d6b3"
+      }
+    ]
+  },
+  {
+    "name": "shebang-regex",
+    "version": "3.0.0",
+    "license": "MIT",
+    "source": "sindresorhus/shebang-regex",
+    "tarball": "https://registry.npmjs.org/shebang-regex/-/shebang-regex-3.0.0.tgz",
+    "integrity": "sha512-7++dFhtcx3353uBaq8DDR4NuxBetBzC7ZQOhmTQInHEd6bSrXdiEyzCvG07Z44UYdLShWUyXt5M/yhz8ekcb1A==",
+    "notices": [
+      {
+        "name": "license",
+        "sha256": "48da2f39e100d4085767e94966b43f4fa95ff6a0698fba57ed460914e35f94a0"
+      }
+    ]
+  },
+  {
+    "name": "sonic-boom",
+    "version": "4.2.1",
+    "license": "MIT",
+    "source": "git+https://github.com/pinojs/sonic-boom.git",
+    "tarball": "https://registry.npmjs.org/sonic-boom/-/sonic-boom-4.2.1.tgz",
+    "integrity": "sha512-w6AxtubXa2wTXAUsZMMWERrsIRAdrK0Sc+FUytWvYAhBJLyuI4llrMIC1DtlNSdI99EI86KZum2MMq3EAZlF9Q==",
+    "notices": [
+      {
+        "name": "LICENSE",
+        "sha256": "db5c3795cb080810fed0380bf4d6adef3f81579e8ae3a867d3c2abab2329db9d"
+      }
+    ]
+  },
+  {
+    "name": "split2",
+    "version": "4.2.0",
+    "license": "ISC",
+    "source": "https://github.com/mcollina/split2.git",
+    "tarball": "https://registry.npmjs.org/split2/-/split2-4.2.0.tgz",
+    "integrity": "sha512-UcjcJOWknrNkF6PLX83qcHM6KHgVKNkV62Y8a5uYDVv9ydGQVwAHMKqHdJje1VTWpljG0WYpCDhrCdAOYH4TWg==",
+    "notices": [
+      {
+        "name": "LICENSE",
+        "sha256": "c372ef2fa1dfcb124ed807609751e75e3a009f108c5724916b489288fcb88a0c"
+      }
+    ]
+  },
+  {
+    "name": "statuses",
+    "version": "2.0.2",
+    "license": "MIT",
+    "source": "jshttp/statuses",
+    "tarball": "https://registry.npmjs.org/statuses/-/statuses-2.0.2.tgz",
+    "integrity": "sha512-DvEy55V3DB7uknRo+4iOGT5fP1slR8wQohVdknigZPMpMstaKJQWhwiYBACJE3Ul2pTnATihhBYnRhZQHGBiRw==",
+    "notices": [
+      {
+        "name": "LICENSE",
+        "sha256": "512cfa4d5e7a7569c7ae4dd95241cb6ae2aaf648ef9ebd080c01bd24868d26e9"
+      }
+    ]
+  },
+  {
+    "name": "stream-shift",
+    "version": "1.0.3",
+    "license": "MIT",
+    "source": "https://github.com/mafintosh/stream-shift.git",
+    "tarball": "https://registry.npmjs.org/stream-shift/-/stream-shift-1.0.3.tgz",
+    "integrity": "sha512-76ORR0DO1o1hlKwTbi/DM3EXWGf3ZJYO8cXX5RJwnul2DEg2oyoZyjLNoQM8WsvZiFKCRfC1O0J7iCvie3RZmQ==",
+    "notices": [
+      {
+        "name": "LICENSE",
+        "sha256": "6a134e51aa31496c15a741592fc5d782b2dbf8d8b6b8524e15c8520ae0cd6374"
+      }
+    ]
+  },
+  {
+    "name": "string_decoder",
+    "version": "1.4.0",
+    "license": "MIT",
+    "source": "https://github.com/nodejs/string_decoder.git",
+    "tarball": "https://registry.npmjs.org/string_decoder/-/string_decoder-1.4.0.tgz",
+    "integrity": "sha512-r8azg21Y67ckRmeG0hHol5CeDXMs4ZFkFT6eXMO39hX7khvJcopBcYTCeWZ0rQXkMoPh8lVdbjmsOMGL8krxRQ==",
+    "notices": [
+      {
+        "name": "LICENSE",
+        "sha256": "11f2aafb37d06b3ee5bdaf06e9811141d0da05263c316f3d627f45c20d43261b"
+      }
+    ]
+  },
+  {
+    "name": "thread-stream",
+    "version": "4.2.1",
+    "license": "MIT",
+    "source": "git+https://github.com/mcollina/thread-stream.git",
+    "tarball": "https://registry.npmjs.org/thread-stream/-/thread-stream-4.2.1.tgz",
+    "integrity": "sha512-Stg6edJXC/6/xqGwSXwFokrUhChJ18amEjpKH89WrQQ0oVFDF+pUUcTpiwWhFUrE89Vf16FBOlwhaw+lescxMQ==",
+    "notices": [
+      {
+        "name": "LICENSE",
+        "sha256": "47404ffc18f1267832bc0623857871de5a3a93ebb19693f5e1b963af91fab54b"
+      }
+    ]
+  },
+  {
+    "name": "toad-cache",
+    "version": "3.7.4",
+    "license": "MIT",
+    "source": "git+https://github.com/kibertoad/toad-cache.git",
+    "tarball": "https://registry.npmjs.org/toad-cache/-/toad-cache-3.7.4.tgz",
+    "integrity": "sha512-m1TdR/rvT7kgGJZhspNtXdsdYk0fddFpJJFlG5s+UkPFo6lkLoZ3YLOaovPYjq1R75NP5JfeTlSHaOsE09peCg==",
+    "notices": [
+      {
+        "name": "LICENSE",
+        "sha256": "644304c533dee96438937c0bdcbb49897d80fd8df3be4573f3c57b9c2ca22587"
+      }
+    ]
+  },
+  {
+    "name": "toidentifier",
+    "version": "1.0.1",
+    "license": "MIT",
+    "source": "component/toidentifier",
+    "tarball": "https://registry.npmjs.org/toidentifier/-/toidentifier-1.0.1.tgz",
+    "integrity": "sha512-o5sSPKEkg/DIQNmH43V0/uerLrpzVedkUh8tGNvaeXpfpuwjKenlSox/2O/BTlZUtEe+JG7s5YhEz608PlAHRA==",
+    "notices": [
+      {
+        "name": "LICENSE",
+        "sha256": "a832d679750e49ab433626ab196350b89964b60eb0d3edd3341887c7d5f4c128"
+      }
+    ]
+  },
+  {
+    "name": "util-deprecate",
+    "version": "1.0.2",
+    "license": "MIT",
+    "source": "git://github.com/TooTallNate/util-deprecate.git",
+    "tarball": "https://registry.npmjs.org/util-deprecate/-/util-deprecate-1.0.2.tgz",
+    "integrity": "sha512-EPD5q1uXyFxJpCrLnCc1nHnq3gOa6DZBocAIiI2TaSCA7VCJ1UJDMagCzIkXNsUYfD1daK//LTEQ8xiIbrHtcw==",
+    "notices": [
+      {
+        "name": "LICENSE",
+        "sha256": "0154425673db15cdfa80ecba2c9b1f1a867f7197a006764712849bfc3a93cbb7"
+      }
+    ]
+  },
+  {
+    "name": "which",
+    "version": "2.0.2",
+    "license": "ISC",
+    "source": "git://github.com/isaacs/node-which.git",
+    "tarball": "https://registry.npmjs.org/which/-/which-2.0.2.tgz",
+    "integrity": "sha512-BLI3Tl1TW3Pvl70l3yq3Y64i+awpwXqsGBYWkkqMtnbXgrMD+yj7rhW0kuEDxzJaYXGjEW5ogapKNMEKNMjibA==",
+    "notices": [
+      {
+        "name": "LICENSE",
+        "sha256": "4ec3d4c66cd87f5c8d8ad911b10f99bf27cb00cdfcff82621956e379186b016b"
+      }
+    ]
+  },
+  {
+    "name": "wrappy",
+    "version": "1.0.2",
+    "license": "ISC",
+    "source": "https://github.com/npm/wrappy",
+    "tarball": "https://registry.npmjs.org/wrappy/-/wrappy-1.0.2.tgz",
+    "integrity": "sha512-l4Sp/DRseor9wL6EvV2+TuQn63dMkPjZ/sp9XkghTEbV9KlPS1xUsZ3u7/IQO4wxtcFB4bgpQPRcR3QCvezPcQ==",
+    "notices": [
+      {
+        "name": "LICENSE",
+        "sha256": "4ec3d4c66cd87f5c8d8ad911b10f99bf27cb00cdfcff82621956e379186b016b"
+      }
+    ]
+  },
+  {
+    "name": "ws",
+    "version": "8.23.1",
+    "license": "MIT",
+    "source": "git+https://github.com/websockets/ws.git",
+    "tarball": "https://registry.npmjs.org/ws/-/ws-8.23.1.tgz",
+    "integrity": "sha512-1rzWDSN0NOi3tpwgHsQExjWRoKUGtjCkJ2gZRaaRtzhYLboMytOI9pj9PU7yCgY37auqdd4OyLofZDbkeuZmPA==",
+    "notices": [
+      {
+        "name": "LICENSE",
+        "sha256": "2b29dcfe0d6471f7e8c92c5fb38c9f93edee10330937055440192f1832b1ecef"
+      }
+    ]
+  },
+  {
+    "name": "zod",
+    "version": "4.6.7",
+    "license": "MIT",
+    "source": "git+https://github.com/colinhacks/zod.git",
+    "tarball": "https://registry.npmjs.org/zod/-/zod-4.6.7.tgz",
+    "integrity": "sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg==",
+    "notices": [
+      {
+        "name": "LICENSE",
+        "sha256": "3f1189b28e3866e0d979968d466b78f813f76827cfdca1fbb124cc0a5c8841f8"
+      }
+    ]
+  }
+]

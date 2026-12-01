@@ -23,18 +23,7 @@ async function build({
     throw Error('Specify an exact HTTPS origin or an explicit loopback development origin');
   let release;
   if (downloads) {
-    const file = path.join(releaseDirectory, 'RigMonitor.exe');
-    const manifest = JSON.parse(fs.readFileSync(path.join(releaseDirectory, 'manifest.json'), 'utf8'));
-    const hash = require('node:crypto').createHash('sha256');
-    for await (const chunk of fs.createReadStream(file)) hash.update(chunk);
-    const stat = fs.statSync(file);
-    if (
-      manifest.filename !== 'RigMonitor.exe' ||
-      manifest.size !== stat.size ||
-      manifest.sha256 !== hash.digest('hex')
-    )
-      throw Error('Release manifest verification failed');
-    release = { file, manifest, mtime: stat.mtimeMs };
+    release = await require('./releases').loadRelease(releaseDirectory);
   }
   const app = Fastify({
     bodyLimit: 16384,
@@ -103,6 +92,7 @@ async function build({
   await app.register(require('./auth'));
   await app.register(require('./devices'));
   app.get('/healthz', async () => ({ ok: db.prepare('SELECT 1 AS ok').get().ok === 1 }));
+  require('./licenses')(app);
   await app.register(require('@fastify/static'), { root: path.join(__dirname, 'public'), serve: false });
   for (const asset of ['app.js', 'style.css', 'robots.txt', 'sitemap.xml', 'googleab4ac30beebff1be.html'])
     app.get('/' + asset, (req, reply) => reply.sendFile(asset));
@@ -133,17 +123,20 @@ async function build({
   app.get('/download', async (req, reply) => {
     if (!downloads)
       return reply.code(403).type('text/plain').send('Public distribution is awaiting approval.');
+    reply.header('Cache-Control', 'no-store');
     const { file, manifest, mtime } = release;
     const stat = await fs.promises.stat(file);
     if (stat.size !== manifest.size || stat.mtimeMs !== mtime)
       fail(503, 'Release changed. Restart after verification.');
     return reply
       .header('Content-Disposition', 'attachment; filename="RigMonitor.exe"')
+      .header('Content-Length', manifest.size)
       .type('application/octet-stream')
       .send(fs.createReadStream(file));
   });
-  app.get('/download/manifest.json', async () => {
+  app.get('/download/manifest.json', async (req, reply) => {
     if (!release) fail(403, 'Distribution pending approval');
+    reply.header('Cache-Control', 'no-store');
     return release.manifest;
   });
   return app;
@@ -163,7 +156,7 @@ if (require.main === module) {
   })
     .then(async (app) => {
       await app.listen({ host: production ? '0.0.0.0' : '127.0.0.1', port });
-      console.info('Fieldmeter listening on port ' + port);
+      console.info('RigMonitor listening on port ' + port);
       for (const signal of ['SIGINT', 'SIGTERM'])
         process.once(signal, () =>
           app.close().catch(() => {

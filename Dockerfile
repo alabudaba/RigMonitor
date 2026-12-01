@@ -11,9 +11,12 @@ COPY web/*.js web/package*.json ./web/
 COPY web/public ./web/public
 COPY web/migrations ./web/migrations
 COPY release/RigMonitor.exe release/manifest.json ./release/
-RUN node -e "const fs=require('fs'),m=require('./release/manifest.json'),b=fs.readFileSync('release/RigMonitor.exe');if(m.filename!=='RigMonitor.exe'||b.length!==m.size||require('crypto').createHash('sha256').update(b).digest('hex')!==m.sha256)process.exit(1)"
+COPY LICENSE THIRD-PARTY-NOTICES.md ./
+COPY docs/third-party ./docs/third-party
+COPY docs/RELINKING.md docs/backend-licenses.md ./docs/
+RUN node -e "require('./web/releases').loadRelease('./release').catch(e=>{console.error(e.message);process.exitCode=1})"
 COPY --chmod=755 scripts/container-entrypoint.sh /usr/local/bin/fieldmeter-entrypoint
-ENV NODE_ENV=production PORT=8080 DATABASE_PATH=/data/fieldmeter.db
+ENV NODE_ENV=production PORT=8080 DATABASE_PATH=/data/fieldmeter.db ENABLE_DOWNLOADS=true
 EXPOSE 8080
 ENTRYPOINT ["fieldmeter-entrypoint"]
 CMD ["node","--max-old-space-size=240","web/server.js"]

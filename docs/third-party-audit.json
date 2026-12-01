@@ -1,0 +1,209 @@
+{
+  "documents": [
+    {
+      "name": "BlackSharp-LICENSE.txt",
+      "bytes": 16757,
+      "sha256": "c6c0fb1ab8557f8a068689cdb4522bfd09e01b6cc853f5aa9aa3f7c141c2f67c",
+      "unchanged": true,
+      "licenses": [
+        "Mozilla Public License"
+      ],
+      "review": "Full document read; retained verbatim"
+    },
+    {
+      "name": "DiskInfoToolkit-LICENSE.txt",
+      "bytes": 16726,
+      "sha256": "3f3d9e0024b1921b067d6f7f88deb4a60cbe7a78e76c64e3f1d7fc3b779b9d04",
+      "unchanged": true,
+      "licenses": [
+        "Mozilla Public License"
+      ],
+      "review": "Full document read; retained verbatim"
+    },
+    {
+      "name": "hidsharp-2.6.4-LICENSE.txt",
+      "bytes": 10784,
+      "sha256": "b065e07179f06490c96bf946e73f821086b2f29efde395f092aea69a907eae16",
+      "unchanged": true,
+      "licenses": [
+        "Apache License"
+      ],
+      "review": "Full document read; retained verbatim"
+    },
+    {
+      "name": "LibreHardwareMonitor-LICENSE.txt",
+      "bytes": 16725,
+      "sha256": "1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5",
+      "unchanged": true,
+      "licenses": [
+        "Mozilla Public License"
+      ],
+      "review": "Full document read; retained verbatim"
+    },
+    {
+      "name": "LibreHardwareMonitor-NOTICES.txt",
+      "bytes": 25905,
+      "sha256": "a60d5ee62f4d700caff38566f42874d554b8b530437c72804fb28b958cfbda9b",
+      "unchanged": true,
+      "licenses": [
+        "BSD License",
+        "GNU LESSER GENERAL PUBLIC LICENSE"
+      ],
+      "review": "Retains Aga.Controls BSD and PawnIO LGPL texts"
+    },
+    {
+      "name": "microsoft.aspnetcore.app.runtime.win-x64-10.0.15-LICENSE.txt",
+      "bytes": 1139,
+      "sha256": "d7a68596ab69b06f51ca278a6545148e4269a9381c26d597c13df5d88e08cf5b",
+      "unchanged": true,
+      "licenses": [
+        "MIT License"
+      ],
+      "review": "Full document read; retained verbatim"
+    },
+    {
+      "name": "microsoft.aspnetcore.app.runtime.win-x64-10.0.15-THIRD-PARTY-NOTICES.TXT",
+      "bytes": 56748,
+      "sha256": "307d014f65d8482314f1400ddeae7a0cbabb96c2207bcc77f6233cc10588e5d9",
+      "unchanged": true,
+      "licenses": [
+        "MIT License",
+        "Apache License"
+      ],
+      "review": "Full document read; retained verbatim"
+    },
+    {
+      "name": "microsoft.netcore.app.runtime.win-x64-10.0.15-LICENSE.TXT",
+      "bytes": 1139,
+      "sha256": "d7a68596ab69b06f51ca278a6545148e4269a9381c26d597c13df5d88e08cf5b",
+      "unchanged": true,
+      "licenses": [
+        "MIT License"
+      ],
+      "review": "Full document read; retained verbatim"
+    },
+    {
+      "name": "microsoft.netcore.app.runtime.win-x64-10.0.15-THIRD-PARTY-NOTICES.TXT",
+      "bytes": 78041,
+      "sha256": "6d15e10a101c6bfff2ab4429ed061bf76c456fc4b23ad6b03e0d0f8377148a21",
+      "unchanged": true,
+      "licenses": [
+        "Apache License",
+        "BSD License",
+        "MIT License"
+      ],
+      "review": "Full document read; retained verbatim"
+    },
+    {
+      "name": "microsoft.windowsdesktop.app.runtime.win-x64-10.0.15-LICENSE",
+      "bytes": 1137,
+      "sha256": "a89886665765362eb77e0f8e26602c924520041d1711b2eedc136434fe4d01ab",
+      "unchanged": true,
+      "licenses": [
+        "MIT License"
+      ],
+      "review": "Full document read; retained verbatim"
+    },
+    {
+      "name": "Mono-LICENSE.txt",
+      "bytes": 73470,
+      "sha256": "844242559dbdb96cb9cbe103b06c2bc8a349f19ad0b89d5c3cf830a8914333f6",
+      "unchanged": true,
+      "licenses": [
+        "Mozilla Public License",
+        "MIT License",
+        "GNU GENERAL PUBLIC LICENSE"
+      ],
+      "review": "Aggregate Mono license; build-time GPL is not a blanket runtime license"
+    },
+    {
+      "name": "RAMSPDToolkit-LICENSE.txt",
+      "bytes": 16726,
+      "sha256": "3f3d9e0024b1921b067d6f7f88deb4a60cbe7a78e76c64e3f1d7fc3b779b9d04",
+      "unchanged": true,
+      "licenses": [
+        "Mozilla Public License"
+      ],
+      "review": "Full document read; retained verbatim"
+    }
+  ],
+  "modules": [
+    {
+      "name": "AMDFamily0F.bin",
+      "sha256": "1788550c02100ad6bbc91604399ed6e055058ea0f6c0c828c02d9b01a09ad27f",
+      "officialRelease": "0.2.2",
+      "match": true
+    },
+    {
+      "name": "AMDFamily10.bin",
+      "sha256": "79be1396621aa44eb149c5dc6d1bab4519b9cfa49a32af5e022cb9f9ca887658",
+      "officialRelease": "0.2.2",
+      "match": true
+    },
+    {
+      "name": "AMDFamily17.bin",
+      "sha256": "099dc01d6db97ea997fec4a461e191cc64b9d7ce47c9d2153c451c56c2adcf50",
+      "officialRelease": "0.2.2",
+      "match": true
+    },
+    {
+      "name": "IntelMSR.bin",
+      "sha256": "ed41a0d0de082f4668a9caccb9681ebbad97a8ed3452c41918dda1eb454b77a9",
+      "officialRelease": "0.2.2",
+      "match": true
+    },
+    {
+      "name": "IsaBridgeEC.bin",
+      "sha256": "7218c633384bd019cce09e8df91f74996f980765ac44dde0f22b0b5318c20f03",
+      "officialRelease": "0.2.2",
+      "match": true
+    },
+    {
+      "name": "LpcACPIEC.bin",
+      "sha256": "c38fd116e7aff4d1fdb0a494e296be0a6708e5a22fc72f14587442fb7f8f7906",
+      "officialRelease": "0.2.2",
+      "match": true
+    },
+    {
+      "name": "LpcCrOSEC.bin",
+      "sha256": "277ed6ce6b5f647d5dae9b06c83ed39e904974b06f95598d49f4737237974776",
+      "officialRelease": "0.2.2",
+      "match": true
+    },
+    {
+      "name": "LpcIO.bin",
+      "sha256": "3dcf8b2bc80ff642d97c4608511a818642b5bf315ff53df3df393d043e71d101",
+      "officialRelease": "0.2.2",
+      "match": true
+    },
+    {
+      "name": "RyzenSMU.bin",
+      "sha256": "0cf0fe1296c5c38f4bee0f96352b35f14d32ab97cb58fd17600646d98507d8aa",
+      "officialRelease": "0.2.2",
+      "match": true
+    },
+    {
+      "name": "SmbusI801.bin",
+      "sha256": "76b082a144027244fe7bbf3ca0e987e7dfa279aa87e0ccc2a6a918e10e2038e1",
+      "officialRelease": "0.2.2",
+      "match": true
+    },
+    {
+      "name": "SmbusNCT6793.bin",
+      "sha256": "385bd1b229faa44aefe2eb1f938ac629f6d897f1a4931dab5341b18b3bd432c1",
+      "officialRelease": "0.2.2",
+      "match": true
+    },
+    {
+      "name": "SmbusPIIX4.bin",
+      "sha256": "3f8b44c93eb030d59fb68c6fdc6857c61313eab2b6aa0ed64595396d71bf3ea3",
+      "officialRelease": "0.2.2",
+      "match": true
+    }
+  ],
+  "findings": [
+    "403 bundle entries in the original rc.3; see each candidate inventory for actual current contents.",
+    "Upstream PawnIO README says 0.1.6; all twelve embedded payloads match official 0.2.2 assets.",
+    "Mono native helpers require provenance confirmation; see licensing-status.json."
+  ]
+}

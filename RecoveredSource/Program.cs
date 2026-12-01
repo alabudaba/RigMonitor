@@ -30,7 +30,7 @@ internal static class TrayProgram
             if (background && !guest && !link) return;
             if (!EventWaitHandle.TryOpenExisting(marker, out var ready))
             {
-                MessageBox.Show("Another Fieldmeter version is running. Quit that copy, then launch this version again.", "Fieldmeter is already running");
+                MessageBox.Show("Another RigMonitor version is running. Quit that copy, then launch this version again.", "RigMonitor is already running");
                 return;
             }
             using (ready)

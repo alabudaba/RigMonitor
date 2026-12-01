@@ -23,3 +23,6 @@ release/*
 *.dpapi
 web/data/
 .local/
+*.dmp
+*.etl
+*.coverage

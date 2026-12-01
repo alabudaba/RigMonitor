@@ -1,5 +1,12 @@
 # Release notes
 
+## 2.0.0-rc.4 · local preparation, 1 December 2026
+
+- Added offline and website licensing documents, dependency inventories, source packages and SHA-256 checksums.
+- Added verified GitHub Release download redirects and production packaging without the Windows EXE.
+- Updated RigMonitor branding, README, synthetic screenshots and contribution/publication instructions.
+- Preserved the existing rc.3 tag and telemetry protocol. Public distribution remains blocked by the licensing findings documented in docs/licensing-status.json.
+
 ## 2.0.0-rc.2 · 1 December 2026
 
 - Added same-tab Guest and account setup using a mode-bound, single-use loopback challenge. Existing tray pairing and verification codes remain available.
