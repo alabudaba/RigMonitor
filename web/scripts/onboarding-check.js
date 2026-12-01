@@ -28,7 +28,7 @@ async function until(label, test) {
 }
 async function main() {
   let app, browser, child;
-  let exe = path.join(root, 'release/Fieldmeter.exe');
+  let exe = path.join(root, 'release/RigMonitor.exe');
   const cleanup = [];
   async function stop() {
     if (child && child.exitCode === null && child.signalCode === null) {
@@ -90,7 +90,7 @@ async function main() {
       const downloadEvent = p.waitForEvent('download');
       await p.locator('a[href="/download"]').click();
       const file = await downloadEvent;
-      exe = path.join(folder, 'Fieldmeter.exe');
+      exe = path.join(folder, 'RigMonitor.exe');
       await file.saveAs(exe);
       const manifest = JSON.parse(fs.readFileSync(path.join(root,'release/manifest.json')));
       assert.equal(createHash('sha256').update(fs.readFileSync(exe)).digest('hex'), manifest.sha256);

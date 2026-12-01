@@ -9,7 +9,7 @@ const wait = ms => new Promise(resolve => setTimeout(resolve,ms));
   const directory = fs.mkdtempSync(path.join(os.tmpdir(),'fieldmeter-metrics-'));
   const seconds = Number(process.env.BENCH_SECONDS || 24);
   if (!Number.isInteger(seconds) || seconds < 2 || seconds > 86400) throw Error('Invalid benchmark duration');
-  const executable = process.env.FIELDMETER_TEST_EXE || path.resolve(__dirname,'../../release/Fieldmeter.exe');
+  const executable = process.env.FIELDMETER_TEST_EXE || path.resolve(__dirname,'../../release/RigMonitor.exe');
   let bytes = 0, connections = 0;
   const receiver = net.createServer(socket => {
     connections++;

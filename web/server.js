@@ -1,4 +1,4 @@
-﻿const path = require('node:path');
+const path = require('node:path');
 const fs = require('node:fs');
 const Fastify = require('fastify');
 const { ZodError } = require('zod');
@@ -23,13 +23,13 @@ async function build({
     throw Error('Specify an exact HTTPS origin or an explicit loopback development origin');
   let release;
   if (downloads) {
-    const file = path.join(releaseDirectory, 'Fieldmeter.exe');
+    const file = path.join(releaseDirectory, 'RigMonitor.exe');
     const manifest = JSON.parse(fs.readFileSync(path.join(releaseDirectory, 'manifest.json'), 'utf8'));
     const hash = require('node:crypto').createHash('sha256');
     for await (const chunk of fs.createReadStream(file)) hash.update(chunk);
     const stat = fs.statSync(file);
     if (
-      manifest.filename !== 'Fieldmeter.exe' ||
+      manifest.filename !== 'RigMonitor.exe' ||
       manifest.size !== stat.size ||
       manifest.sha256 !== hash.digest('hex')
     )
@@ -138,7 +138,7 @@ async function build({
     if (stat.size !== manifest.size || stat.mtimeMs !== mtime)
       fail(503, 'Release changed. Restart after verification.');
     return reply
-      .header('Content-Disposition', 'attachment; filename="Fieldmeter.exe"')
+      .header('Content-Disposition', 'attachment; filename="RigMonitor.exe"')
       .type('application/octet-stream')
       .send(fs.createReadStream(file));
   });

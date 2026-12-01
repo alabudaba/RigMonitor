@@ -54,7 +54,7 @@ internal static class TrayProgram
         catch (Exception e)
         {
             LocalState.Log("startup", e);
-            MessageBox.Show(e.Message, "Fieldmeter could not start");
+            MessageBox.Show(e.Message, "RigMonitor could not start");
         }
     }
 }

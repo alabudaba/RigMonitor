@@ -1,6 +1,6 @@
 # Run from a Windows desktop session with the local site running on 3100.
 $ErrorActionPreference='Stop'
-$exe=(Resolve-Path (Join-Path $PSScriptRoot '..\release\Fieldmeter.exe')).Path
+$exe=(Resolve-Path (Join-Path $PSScriptRoot '..\release\RigMonitor.exe')).Path
 if(Get-NetTCPConnection -State Listen -LocalPort 47653 -ErrorAction SilentlyContinue){throw 'Loopback port is in use. Run this test on an isolated desktop.'}
 $profileDir=Join-Path ([IO.Path]::GetTempPath()) ("fieldmeter-consent-"+[guid]::NewGuid())
 $priorProfile=$env:FIELDMETER_PROFILE

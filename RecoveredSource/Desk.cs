@@ -30,7 +30,7 @@ internal sealed class Desk : ApplicationContext
 
     private async void ActionAsync(Func<System.Threading.Tasks.Task> action)
     {
-        if (busy)
+        if (busy || exiting)
             return;
         busy = true;
         try
@@ -54,7 +54,7 @@ internal sealed class Desk : ApplicationContext
     {
         using var form = new Form
         {
-            Text = "Fieldmeter settings",
+            Text = "RigMonitor settings",
             Width = 460,
             Height = 236,
             StartPosition = FormStartPosition.CenterScreen,
@@ -316,8 +316,8 @@ internal sealed class Desk : ApplicationContext
     {
         if (
             MessageBox.Show(
-                "Install Fieldmeter for this Windows user and add it to the Start menu?",
-                "Install Fieldmeter",
+                "Install RigMonitor for this Windows user and add it to the Start menu?",
+                "Install RigMonitor",
                 MessageBoxButtons.YesNo
             ) != DialogResult.Yes
         )
@@ -328,7 +328,7 @@ internal sealed class Desk : ApplicationContext
         {
             Installation.Install(Application.ExecutablePath, InstallPath, Installation.Shortcut);
             MessageBox.Show(
-                "Installed. Open Fieldmeter from Start next time. You can enable startup from the installed app’s tray menu.",
+                "Installed. Open RigMonitor from Start next time. You can enable startup from the installed app’s tray menu.",
                 "Fieldmeter"
             );
         }
@@ -342,9 +342,9 @@ internal sealed class Desk : ApplicationContext
     {
         if (!Installed || MessageBox.Show(
             "Remove the installed app, its startup entry and Start menu shortcut for this user?",
-            "Uninstall Fieldmeter", MessageBoxButtons.YesNo, MessageBoxIcon.Question,
+            "Uninstall RigMonitor", MessageBoxButtons.YesNo, MessageBoxIcon.Question,
             MessageBoxDefaultButton.Button2) != DialogResult.Yes) return;
-        bool erase = MessageBox.Show("Also remove Fieldmeter settings and unlink this computer?",
+        bool erase = MessageBox.Show("Also remove RigMonitor settings and unlink this computer?",
             "Remove local data", MessageBoxButtons.YesNo) == DialogResult.Yes;
         if (erase)
         {
@@ -388,7 +388,7 @@ internal sealed class Desk : ApplicationContext
             Items =
             {
                 {
-                    "Open Fieldmeter",
+                    "Open RigMonitor",
                     (Image)null,
                     (EventHandler)(
                         (object param0, EventArgs param1) =>
@@ -496,7 +496,7 @@ internal sealed class Desk : ApplicationContext
         });
         tray = new NotifyIcon
         {
-            Text = "Fieldmeter • PC monitor",
+            Text = "RigMonitor • PC monitor",
             Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath),
             ContextMenuStrip = contextMenuStrip,
             Visible = true,
@@ -527,11 +527,32 @@ internal sealed class Desk : ApplicationContext
         catch (Exception e) { LocalState.Log("loopback-unavailable", e); }
     }
 
-    protected override void ExitThreadCore()
+    private bool exiting;
+
+    protected override async void ExitThreadCore()
     {
+        if (exiting) return;
+        exiting = true;
         lifetime.Cancel();
-        cloud.Dispose();
-        guest.DisposeAsync().AsTask().GetAwaiter().GetResult();
+
+        try
+        {
+            await cloud.Stop();
+            cloud.Dispose();
+        }
+        catch (Exception e)
+        {
+            LocalState.Log("cloud-shutdown", e);
+        }
+
+        try
+        {
+            await guest.DisposeAsync();
+        }
+        catch (Exception e)
+        {
+            LocalState.Log("guest-shutdown", e);
+        }
         foreach (var signal in signals) { signal.Wait.Unregister(null); signal.Handle.Dispose(); }
         tray.Visible = false;
         tray.Dispose();

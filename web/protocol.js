@@ -8,6 +8,7 @@ const pct = z.number().min(0).max(100).nullable();
 const temp = z.number().min(-80).max(250).nullable();
 const object = z.strictObject;
 const inventory = object({
+  formFactor: z.enum(["desktop", "laptop", "all-in-one", "unknown"]).optional(),
   cpu: z.array(text).max(16),
   graphics: z.array(text).max(32),
   board: text.nullable(),
@@ -38,6 +39,11 @@ const sample = object({
         powerW: count,
         vramMiB: count,
         vramTotalMiB: count,
+        hotspotC: temp.optional(),
+        memoryClockMHz: z.number().min(0).max(100000).nullable().optional(),
+        voltageV: z.number().min(0).max(10).nullable().optional(),
+        fanPct: pct.optional(),
+        fanSensors: z.array(object({ name: text, rpm: z.number().min(0).max(100000) })).max(8).optional(),
       }),
     )
     .max(32),

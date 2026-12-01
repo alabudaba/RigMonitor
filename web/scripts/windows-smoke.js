@@ -12,7 +12,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   const folder = fs.mkdtempSync(path.join(os.tmpdir(), 'fieldmeter-native-'));
   const origin = 'http://127.0.0.1:31879',
     database = path.join(folder, 'test.db');
-  const exe = process.env.FIELDMETER_TEST_EXE || path.resolve(__dirname, '../../release/Fieldmeter.exe');
+  const exe = process.env.FIELDMETER_TEST_EXE || path.resolve(__dirname, '../../release/RigMonitor.exe');
   let app,
     child,
     approval,

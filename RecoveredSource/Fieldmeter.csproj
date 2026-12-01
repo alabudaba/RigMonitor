@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <AssemblyName>Fieldmeter</AssemblyName>
+    <AssemblyName>RigMonitor</AssemblyName><Product>Fieldmeter</Product><AssemblyTitle>RigMonitor</AssemblyTitle>
     <OutputType>WinExe</OutputType>
     <TargetFramework>net10.0-windows</TargetFramework>
     <UseWindowsForms>true</UseWindowsForms>
@@ -10,8 +10,8 @@
     <PublishSingleFile>true</PublishSingleFile>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <ApplicationIcon>app.ico</ApplicationIcon>
-    <Version>2.0.0-rc.2</Version>
-    <FileVersion>2.0.0.2</FileVersion>
+    <Version>2.0.0-rc.3</Version>
+    <FileVersion>2.0.0.3</FileVersion>
     <WebsiteOrigin Condition="'$(WebsiteOrigin)' == ''">https://fieldmeter.fly.dev</WebsiteOrigin>
     <Description>Local and account-linked Windows hardware monitoring</Description>
     <RootNamespace>Fieldmeter</RootNamespace>
@@ -21,6 +21,7 @@
     <EmbeddedResource Include="dashboard" LogicalName="dashboard"/>
     <FrameworkReference Include="Microsoft.AspNetCore.App"/>
     <PackageReference Include="System.Management" Version="10.0.15"/>
+    <PackageReference Include="LibreHardwareMonitorLib" Version="0.9.6"/>
     <AssemblyMetadata Include="WebsiteOrigin" Value="$(WebsiteOrigin)"/>
   </ItemGroup>
 </Project>

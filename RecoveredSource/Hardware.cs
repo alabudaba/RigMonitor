@@ -107,6 +107,7 @@ internal sealed class Hardware
 
     internal void Collect(Func<bool> running, Func<bool> paused)
     {
+        using var native = new NativeGpuSensors();
         var adapters = GraphicsAdapters.Read();
         long nextStorage = 0, nextSensorProbe = 0;
         var disks = new List<Row>();
@@ -157,7 +158,9 @@ internal sealed class Hardware
                                 .StartsWith("Gpu", StringComparison.OrdinalIgnoreCase)
                         )
                         .ToList();
+                    var integrated = native.Read();
                     var gpus = new List<Row>();
+                    var integratedFans = new List<double?>();
                     var nv = Meters
                         .NvidiaRows(
                             "name,utilization.gpu,temperature.gpu,clocks.gr,power.draw,memory.used,memory.total"
@@ -242,6 +245,15 @@ internal sealed class Hardware
                             gpu["vramMiB"] ??= Sensor("SmallData", "GPU Memory Used");
                             gpu["vramTotalMiB"] ??= Sensor("SmallData", "GPU Memory Total");
                         }
+                        var candidates = integrated.Where(r => string.Equals(r.Name, adapter.Value, StringComparison.OrdinalIgnoreCase)).ToArray();
+                        if (candidates.Length == 1 && adapters.Values.Count(v => string.Equals(v, adapter.Value, StringComparison.OrdinalIgnoreCase)) == 1)
+                        {
+                            var reading = candidates[0];
+                            foreach (var field in reading.Values)
+                                if (field.Value.HasValue && (!gpu.TryGetValue(field.Key, out var existing) || existing == null)) gpu[field.Key] = field.Value.Value;
+                            if (reading.FanSensors.Length > 0) gpu["fanSensors"] = reading.FanSensors;
+                            integratedFans.AddRange(reading.Fans);
+                        }
                         gpus.Add(gpu);
                     }
                     foreach (var n in nv)
@@ -301,11 +313,9 @@ internal sealed class Hardware
                         "gpus",
                         gpus,
                         "fansRpm",
-                        sensors
-                            .Where(r => Equals(r["SensorType"], "Fan"))
-                            .Select(r => Value(r, "Value"))
-                            .Take(64)
-                            .ToArray(),
+                        sensors.Any(r => Equals(r["SensorType"], "Fan") && Value(r, "Value").HasValue)
+                            ? sensors.Where(r => Equals(r["SensorType"], "Fan")).Select(r => Value(r, "Value")).Take(64).ToArray()
+                            : integratedFans.Take(64).ToArray(),
                         "drives",
                         disks
                             .Take(64)
@@ -342,6 +352,7 @@ internal sealed class Hardware
                 {
                     LocalState.Log("hardware", e);
                 }
+            if (paused()) native.Suspend();
             Thread.Sleep(3000);
         }
     }
@@ -409,6 +420,45 @@ internal sealed class Hardware
         return result;
     }
 
+    private static readonly Lazy<string> DetectedFormFactor = new(DetectFormFactor);
+    private static string DetectFormFactor()
+    {
+        try
+        {
+            var found = new HashSet<string>();
+            foreach (var row in Meters.Read("Win32_SystemEnclosure", "ChassisTypes"))
+            {
+                if (!row.TryGetValue("ChassisTypes", out var raw) || raw is not Array types) continue;
+                foreach (var item in types)
+                {
+                    string kind = Convert.ToInt32(item) switch
+                    {
+                        3 or 4 or 5 or 6 or 7 or 15 or 16 or 24 or 35 => "desktop",
+                        8 or 9 or 10 or 14 or 31 or 32 => "laptop",
+                        13 => "all-in-one",
+                        11 or 23 or 28 or 29 or 30 => "unknown",
+                        _ => null
+                    };
+                    if (kind != null) found.Add(kind);
+                }
+            }
+            if (found.Count == 1) return found.First();
+            if (found.Count > 1) return "unknown";
+        }
+        catch (Exception e) { LocalState.Log("form-factor", e); }
+        try
+        {
+            var row = Meters.Read("Win32_ComputerSystem", "PCSystemType").FirstOrDefault();
+            return Value(row, "PCSystemType") switch
+            {
+                1 => "desktop",
+                2 => "laptop",
+                _ => "unknown"
+            };
+        }
+        catch (Exception e) { LocalState.Log("form-factor", e); return "unknown"; }
+    }
+
     internal static object Inventory(object original)
     {
         if (original is not Row inv)
@@ -425,6 +475,7 @@ internal sealed class Hardware
                 .ToArray();
         return new
         {
+            formFactor = DetectedFormFactor.Value,
             cpu = Names("cpu", "Name", 16),
             graphics = Names("gpu", "Name", 32),
             board = Names("board", "Product", 1).FirstOrDefault(),
