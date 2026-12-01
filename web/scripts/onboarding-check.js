@@ -121,7 +121,7 @@ async function main() {
         assert.equal((await api('account','DELETE',{currentPassword:data.password})).status(),200);
       });
       assert.equal((await api('login','POST',data)).status(),200);
-      return {api,email:data.email};
+      return {api,email:data.email,password:data.password};
     }
     step = 'disposable account login';
     const owner = await account(context);
@@ -151,6 +151,41 @@ async function main() {
     await until('authorized upload', async()=> (await snapshot()).history.length >= 2);
     await p.getByRole('link',{name:'RC check'}).click();
     await p.getByText('Online',{exact:true}).waitFor();
+    // An independent session verifies that telemetry continues while this browser is signed out.
+    const observer = await browser.newContext();
+    const observerLogin = await observer.request.post(origin+'/api/login', {
+      data:{email:owner.email,password:owner.password},headers:{Origin:origin}
+    });
+    assert.equal(observerLogin.status(),200);
+    async function logoutUI() {
+      await p.goto(origin+'/account');
+      await p.getByRole('button',{name:'Log out',exact:true}).click();
+      await p.waitForURL('**/login');
+      assert.equal((await owner.api('me')).status(),401);
+    }
+    async function loginUI(destination) {
+      await p.getByLabel('Email',{exact:true}).fill(owner.email);
+      await p.getByLabel('Password',{exact:true}).fill(owner.password);
+      await p.getByRole('button',{name:'Log in',exact:true}).click();
+      await p.waitForURL('**'+destination);
+    }
+    await logoutUI();
+    const loggedOutSnapshot = await observer.request.get(origin+'/api/devices/'+device.id);
+    assert.equal(loggedOutSnapshot.status(),200);
+    const beforeLogout = (await loggedOutSnapshot.json()).latest.ts;
+    await until('uploads continue after browser logout',async()=>{
+      const r = await observer.request.get(origin+'/api/devices/'+device.id);
+      assert.equal(r.status(),200);
+      const s = await r.json();
+      return s.online && s.latest?.ts > beforeLogout;
+    });
+    await loginUI('/devices');
+    await p.getByRole('link',{name:'RC check'}).click();
+    await p.getByText('Online',{exact:true}).waitFor();
+    const afterLogin = (await snapshot()).latest.ts;
+    await until('fresh telemetry after browser login',async()=> (await snapshot()).latest?.ts > afterLogin);
+    await observer.close();
+    console.log('Browser logout/login: existing device stayed online and new telemetry arrived.');
     await stop();
     await until('offline status',async()=>!(await snapshot()).online);
     child = launch();
@@ -167,11 +202,10 @@ async function main() {
     assert.equal((await snapshot()).online,false);
     assert.equal(fs.existsSync(path.join(profile,'local-only')),true);
     assert.equal(siteTabs().length,1);
-    step = 'resume existing authorization';
-    {
-      p.once('dialog', d => d.accept());
-      await p.goto(origin+'/link');
-    }
+    step = 'resume existing authorization after Guest login';
+    await logoutUI();
+    p.once('dialog', d => d.accept());
+    await loginUI('/link');
     await answer('Yes','Resume remote monitoring');
     await until('same device resumes',async()=> (await snapshot()).online);
     assert.equal((await (await owner.api('devices')).json()).length,1);

@@ -51,7 +51,7 @@ function installCommandMenu(){
   const results=el('div',null,'command-results');let matches=[],active=0;
   const close=button('Esc',()=>dialog.close(),'key-button');
   dialog.append(add(el('div',null,'command-head'),el('span','⌕'),search,close),results,add(el('div',null,'command-foot'),el('span','↑ ↓ Navigate'),el('span','↵ Open'),el('span','Esc Close')));document.body.append(dialog);
-  function options(){return [...Array.from(document.querySelectorAll('nav a[data-nav]')).map(a=>({name:a.textContent.trim(),desc:'Navigate',run:()=>location.assign(a.getAttribute('href'))})),...Array.from(commandActions.values())];}
+  function options(){return [...Array.from(document.querySelectorAll('nav a[data-nav]:not([hidden])')).map(a=>({name:a.textContent.trim(),desc:'Navigate',run:()=>location.assign(a.getAttribute('href'))})),...Array.from(commandActions.values())];}
   function draw(reset=true){if(reset){active=0;matches=options().filter(x=>(x.name+' '+x.desc).toLowerCase().includes(search.value.toLowerCase().trim()));}results.replaceChildren();if(!matches.length){results.append(el('p','No matching actions.','command-empty'));return;}matches.forEach((item,i)=>{const b=button('',()=>run(i),'command-item');b.append(add(el('span'),el('strong',item.name),el('small',item.desc)),el('span','↗'));b.classList.toggle('chosen',i===active);results.append(b);});results.children[active]?.scrollIntoView({block:'nearest'});}
   function run(i){const item=matches[i];if(!item)return;dialog.close();item.run();}
   function open(){if(dialog.open)return;search.value='';dialog.showModal();draw();search.focus();}
@@ -119,7 +119,9 @@ function submit(form, text, fn) {
 }
 async function requireUser() {
   try {
-    return await api('me');
+    const user = await api('me');
+    document.querySelector('[data-nav="guest"]')?.remove();
+    return user;
   } catch (e) {
     if (e.status === 401) {
       sessionStorage.setItem('return', route);
@@ -152,7 +154,12 @@ function authPage(signup) {
     const body = { email: email.value, password: pw.value };
     if (signup) await api('signup', 'POST', body);
     await api('login', 'POST', body);
-    location.assign(next());
+    const destination = next();
+    // A successful Guest session explicitly suspended cloud uploads. Switch back
+    // through the existing owner-checked, consent-based setup only in this tab.
+    const returningFromGuest = sessionStorage.getItem('rigmonitor-local-guest') === '1';
+    sessionStorage.removeItem('rigmonitor-local-guest');
+    location.assign(returningFromGuest && destination === '/devices' ? '/link' : destination);
   });
   const aside = panel('Your hardware. Your access.', 'Link only computers you authorize in the Windows application. View your live readings from any signed-in browser.');
   aside.classList.add('auth-aside');
@@ -250,6 +257,7 @@ async function accountSetup(user) {
     if ((await api('me')).id !== user.id) throw new Error('Account changed. Reload to continue.');
     await onboard('resume', result.linked);
   }
+  sessionStorage.removeItem('rigmonitor-local-guest');
   location.replace('/devices');
 }
 async function devices() {
@@ -366,7 +374,10 @@ async function linking() {
     notice(
       choice === 'approve' ? 'Approved. The PC will connect after its next poll.' : 'Request denied.',
     );
-    if (choice === 'approve') location.replace('/devices');
+    if (choice === 'approve') {
+      sessionStorage.removeItem('rigmonitor-local-guest');
+      location.replace('/devices');
+    }
     else main.append(link('View computers', '/devices'));
   }
   submit(form, 'Approve computer', () => decide('approve'));
@@ -409,7 +420,10 @@ async function account() {
       link('Manage computers', '/devices'),
       button('Log out', async () => {
         await api('logout', 'POST');
-        location.replace('/');
+        sessionStorage.removeItem('return');
+        sessionStorage.removeItem('linkCode');
+        // Signing out is a browser-session action, not a change to PC monitoring.
+        location.replace('/login');
       }),
     ),
     add(el('div',null,'settings-grid'),form,deletion),
@@ -601,6 +615,7 @@ async function guest() {
   const render = monitor();
   if (!grant) ({ grant } = await onboard('guest'));
   const { token } = await local('session', grant, 'POST');
+  sessionStorage.setItem('rigmonitor-local-guest', '1');
   let rows = [];
   async function refresh() {
     try {
@@ -627,13 +642,17 @@ async function dashboard() {
   const id = route.split('/')[2];
   const initial = await api('devices/' + id);
   title(initial.name,'Live hardware telemetry from your authorized Windows computer.');
-  main.append(actions(link('← Your computers','/devices','button')));
+  const resumeThisPC = link('Resume monitoring on this PC', '/link', 'button');
+  resumeThisPC.title = 'Resume an authorized local PC with your consent, or link a new one';
+  resumeThisPC.hidden = initial.online;
+  main.append(actions(link('← Your computers','/devices','button'), resumeThisPC));
   const render = monitor();
   let rows = initial.history.length ? initial.history : initial.latest ? [initial.latest] : [],
     inventory = initial.inventory,
     delay = 1000;
   function update(online) {
     notice(online ? 'Online' : 'Offline');
+    resumeThisPC.hidden = online;
     main.classList.toggle('is-offline', !online);
     render(rows, inventory);
   }
@@ -686,6 +705,20 @@ async function dashboard() {
   connect();
 }
 (async () => {
+  if (['/', '/privacy', '/login', '/signup'].includes(route)) {
+    const user = await api('me').catch(e => {
+      if (e.status === 401) return null;
+      throw e;
+    });
+    if (!user) document.querySelector('[data-nav="guest"]')?.removeAttribute('hidden');
+    if (user) {
+      document.querySelector('[data-nav="guest"]')?.remove();
+      if (route !== '/privacy') {
+        location.replace('/devices');
+        return;
+      }
+    }
+  }
   if (route === '/') landing();
   else if (route === '/signup' || route === '/login') authPage(route === '/signup');
   else if (route === '/privacy') privacy();
