@@ -16,6 +16,17 @@ internal static class LocalState
             "Fieldmeter"
         );
 
+    // Local testing must use a separate profile, not an installed user's settings.
+    internal static bool DevelopmentProfile =>
+        Environment.GetEnvironmentVariable("FIELDMETER_PROFILE") != null &&
+        !string.Equals(Path.TrimEndingDirectorySeparator(Path.GetFullPath(DirectoryPath)),
+            Path.TrimEndingDirectorySeparator(Path.GetFullPath(Path.Combine(
+                Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Fieldmeter"))),
+            StringComparison.OrdinalIgnoreCase);
+
+    internal static bool IsLoopbackOrigin(string value) =>
+        Uri.TryCreate(value, UriKind.Absolute, out var uri) && uri.IsLoopback;
+
     private static string FileAt(string name) => Path.Combine(DirectoryPath, name);
 
     internal sealed record Device(string Origin, string Id, string Token);
@@ -100,13 +111,26 @@ internal static class LocalState
             .GetCustomAttributes<AssemblyMetadataAttribute>()
             .FirstOrDefault(a => a.Key == "WebsiteOrigin")
             ?.Value;
-        var configured = Environment.GetEnvironmentVariable("FIELDMETER_ORIGIN")
+        var configured = (DevelopmentProfile ? Environment.GetEnvironmentVariable("FIELDMETER_ORIGIN") : null)
             ?? (
                 File.Exists(FileAt("website.txt"))
                     ? File.ReadAllText(FileAt("website.txt"))
                     : fallback
             );
-        return Origin(string.IsNullOrWhiteSpace(configured) ? fallback : configured);
+        var resolved = ResolveConfiguredOrigin(configured, fallback, DevelopmentProfile);
+        if (!DevelopmentProfile && IsLoopbackOrigin(configured)) SaveOrigin(resolved);
+        return resolved;
+    }
+
+    internal static string ResolveConfiguredOrigin(string configured, string fallback, bool development)
+    {
+        var resolved = Origin(string.IsNullOrWhiteSpace(configured) ? fallback : configured);
+        if (!development && IsLoopbackOrigin(resolved))
+        {
+            resolved = Origin(fallback);
+            if (IsLoopbackOrigin(resolved)) resolved = "https://rigmonitor.fly.dev";
+        }
+        return resolved;
     }
 
     private static void Write(string name, byte[] bytes)
@@ -118,8 +142,25 @@ internal static class LocalState
         File.Move(temp, path, true);
     }
 
-    internal static void SaveOrigin(string origin) =>
-        Write("website.txt", Encoding.UTF8.GetBytes(Origin(origin)));
+    internal static void SaveOrigin(string origin)
+    {
+        var resolved = Origin(origin);
+        if (!DevelopmentProfile && IsLoopbackOrigin(resolved))
+            throw new ArgumentException("Local development requires a separate FIELDMETER_PROFILE.");
+        Write("website.txt", Encoding.UTF8.GetBytes(resolved));
+    }
+
+    internal static Device LoadForProfile(bool development)
+    {
+        var device = Load();
+        if (!development && device != null && IsLoopbackOrigin(device.Origin))
+        {
+            // Forget obsolete local test credentials; never reuse them on another origin.
+            Clear();
+            return null;
+        }
+        return device;
+    }
 
     internal static Device Load()
     {

@@ -32,7 +32,7 @@ internal sealed class Cloud : IDisposable
         this.meters = meters;
         try
         {
-            Device = LocalState.Load();
+            Device = LocalState.LoadForProfile(LocalState.DevelopmentProfile);
         }
         catch (Exception e)
         {
@@ -125,6 +125,14 @@ internal sealed class Cloud : IDisposable
             LocalState.Clear();
             Device = null;
         }
+        Status = "Local only";
+    }
+
+    internal async Task ForgetLocal()
+    {
+        await Stop();
+        LocalState.Clear();
+        Device = null;
         Status = "Local only";
     }
 

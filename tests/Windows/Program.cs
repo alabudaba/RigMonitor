@@ -7,6 +7,30 @@ if (args.Contains("--licenses-check")) { LicenseChecks.Run(); return; }
 if (args.Contains("--retire-self-test")) { InstallChecks.RetireTestCopy(); return; }
 var profile = Directory.CreateTempSubdirectory("fieldmeter-native-check-");
 Environment.SetEnvironmentVariable("FIELDMETER_PROFILE", profile.FullName);
+if (args.Contains("--origin-check"))
+{
+    try
+    {
+        const string production = "https://rigmonitor.fly.dev";
+        const string local = "http://127.0.0.1:3100";
+        if (!LocalState.DevelopmentProfile ||
+            LocalState.ResolveConfiguredOrigin(local, production, false) != production ||
+            LocalState.ResolveConfiguredOrigin(local, production, true) != local ||
+            LocalState.ResolveConfiguredOrigin(production, production, false) != production)
+            throw new Exception("Origin isolation failed");
+        var test = new LocalState.Device(local, "test-id", "test-token");
+        LocalState.Save(test);
+        if (LocalState.LoadForProfile(true) != test || LocalState.LoadForProfile(false) != null || LocalState.Load() != null)
+            throw new Exception("Stale local link migration failed");
+        var linked = new LocalState.Device(production, "test-id", "test-token");
+        LocalState.Save(linked);
+        if (LocalState.LoadForProfile(false) != linked)
+            throw new Exception("Production link was changed");
+        Console.WriteLine("Production origin, development isolation and credential migration passed.");
+    }
+    finally { profile.Delete(true); }
+    return;
+}
 if (LocalState.OpenOnLaunch || LocalState.Paused) throw new Exception("Unexpected defaults");
 LocalState.OpenOnLaunch = LocalState.Paused = true;
 if (!LocalState.OpenOnLaunch || !LocalState.Paused) throw new Exception("Preferences did not persist");

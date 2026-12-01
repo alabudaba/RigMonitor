@@ -428,7 +428,19 @@ internal sealed class Desk : ApplicationContext
                     return;
                 LocalState.LocalOnly = true;
                 localOnly = true;
-                await cloud.Disconnect();
+                try { await cloud.Disconnect(); }
+                catch (Exception e) when (e is HttpRequestException or OperationCanceledException)
+                {
+                    LocalState.Log("disconnect-unconfirmed", e);
+                    if (MessageBox.Show(
+                        "The server could not confirm revocation. Forget this link on this PC anyway? " +
+                        "Unlink the computer on its old website when available. This does not revoke the server-side token.",
+                        "Forget offline connection", MessageBoxButtons.YesNo, MessageBoxIcon.Warning,
+                        MessageBoxDefaultButton.Button2) != DialogResult.Yes) return;
+                    await cloud.ForgetLocal();
+                }
+                website = LocalState.ReadOrigin();
+                guest.Configure(website);
             })
         );
         var pause = new ToolStripMenuItem(host.Meters.Paused ? "Resume monitoring" : "Pause monitoring");
