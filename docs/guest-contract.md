@@ -1,4 +1,4 @@
-# Guest protocol v1
+# RigMonitor Guest protocol v1
 
 The website's Guest page and Windows application exchange data directly on `http://127.0.0.1:47653`. There is one fixed port and no port scan. Kestrel starts with the tray app so an initiating website tab can discover it. Until consent, the sampling and session routes refuse access. If the port is occupied, use the embedded dashboard or resolve the conflict and retry Guest Mode. The existing owner dashboard uses a separate ephemeral listener and credentials.
 
