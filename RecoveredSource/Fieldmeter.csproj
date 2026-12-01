@@ -22,6 +22,7 @@
     <FrameworkReference Include="Microsoft.AspNetCore.App"/>
     <PackageReference Include="System.Management" Version="10.0.15"/>
     <PackageReference Include="LibreHardwareMonitorLib" Version="0.9.6"/>
+    <PackageReference Include="Mono.Posix.NETStandard" Version="1.0.0" ExcludeAssets="all"/>
     <EmbeddedResource Include="../LICENSE" LogicalName="Licenses.LICENSE"/>
     <EmbeddedResource Include="../THIRD-PARTY-NOTICES.md" LogicalName="Licenses.THIRD-PARTY-NOTICES.md"/>
     <EmbeddedResource Include="../docs/RELINKING.md" LogicalName="Licenses.RELINKING.md"/>

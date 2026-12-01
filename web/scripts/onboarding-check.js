@@ -28,7 +28,7 @@ async function until(label, test) {
 }
 async function main() {
   let app, browser, child;
-  let exe = path.join(root, 'release/RigMonitor.exe');
+  let exe = process.env.RIGMONITOR_TEST_EXE || path.join(root, 'release/RigMonitor.exe');
   const cleanup = [];
   async function stop() {
     if (child && child.exitCode === null && child.signalCode === null) {

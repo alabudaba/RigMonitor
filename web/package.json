@@ -35,5 +35,10 @@
     "argon2": false,
     "better-sqlite3": false
   },
-  "private": true
+  "private": true,
+  "overrides": {
+    "argon2": {
+      "cross-env": "7.0.3"
+    }
+  }
 }
