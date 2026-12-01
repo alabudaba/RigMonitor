@@ -10,7 +10,7 @@ kill_timeout = "15s"
   NODE_ENV = "production"
   PORT = "8080"
   DATABASE_PATH = "/data/fieldmeter.db"
-  ENABLE_DOWNLOADS = "false"
+  ENABLE_DOWNLOADS = "true"
 
 [[mounts]]
   source = "fieldmeter_data"
@@ -37,4 +37,5 @@ kill_timeout = "15s"
 [[vm]]
   size = "shared-cpu-1x"
   memory = "512mb"
+
 

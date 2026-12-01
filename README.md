@@ -16,7 +16,7 @@ npm.cmd ci --prefix web
 
 Open [the local website](http://127.0.0.1:3100). The development script binds to IPv4 loopback, stores accounts under `.local`, and enables the local release download. The old prototype database under `web/data` is separate. To migrate an existing database, stop its writer, take a SQLite online backup and start the new backend with `DATABASE_PATH` pointing at the copy. Migration runs once inside a transaction.
 
-The release candidate opens in the Windows tray and monitors locally. The default website is https://fieldmeter.fly.dev. Public distribution is gated. With the candidate website and binary:
+The release candidate opens in the Windows tray and monitors locally. The default website is https://rigmonitor.fly.dev. Public distribution is gated. With the candidate website and binary:
 
 - Open **Guest Mode**, leave the tab open and run the download. Allow browser local-network access if asked, then approve the named website in Windows. The same tab displays readings. Select **Reconnect** for another ten minutes of access.
 - For account monitoring, sign in and download from **Your computers** or select **Link a computer**. Run the same EXE, allow linking in Windows, compare the code and approve the displayed account. The device list updates automatically. Later launches resume authorized uploads.

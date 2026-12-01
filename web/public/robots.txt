@@ -3,4 +3,4 @@ Disallow: /api/
 Disallow: /account
 Disallow: /devices
 Disallow: /link
-Sitemap: https://fieldmeter.fly.dev/sitemap.xml
+Sitemap: https://rigmonitor.fly.dev/sitemap.xml

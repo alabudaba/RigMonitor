@@ -10,5 +10,5 @@
 !scripts/
 !scripts/container-entrypoint.sh
 !release/
-!release/Fieldmeter.exe
+!release/RigMonitor.exe
 !release/manifest.json

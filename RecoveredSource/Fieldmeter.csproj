@@ -12,7 +12,7 @@
     <ApplicationIcon>app.ico</ApplicationIcon>
     <Version>2.0.0-rc.3</Version>
     <FileVersion>2.0.0.3</FileVersion>
-    <WebsiteOrigin Condition="'$(WebsiteOrigin)' == ''">https://fieldmeter.fly.dev</WebsiteOrigin>
+    <WebsiteOrigin Condition="'$(WebsiteOrigin)' == ''">https://rigmonitor.fly.dev</WebsiteOrigin>
     <Description>Local and account-linked Windows hardware monitoring</Description>
     <RootNamespace>Fieldmeter</RootNamespace>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
