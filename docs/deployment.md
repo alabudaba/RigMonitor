@@ -1,4 +1,4 @@
-# Deployment and public release
+# RigMonitor deployment and public release
 
 The local candidate runs on one Fastify process and one persistent SQLite database. Hosting and public distribution need the owner's separate explicit approvals. The org's billing dashboard showed **$1.00 starter credit available**, $0.00 used, expiring **7 December 2026**. Purchased credit and upcoming invoice both showed $0.00 on 30 November. Recheck the billing dashboard before creating resources.
 
@@ -17,7 +17,7 @@ The estimate is before taxes, credits and plan allowances. Public ingress is fre
 
 ## Existing production service
 
-The existing app is `fieldmeter` in `fra`, with one machine and the `fieldmeter_data` volume mounted at `/data`. Use the existing app, volume and database for an approved update. The public origin is https://fieldmeter.fly.dev. The amount shown in the usage dashboard is a threshold, and variable charges can exceed it.
+The existing app is `fieldmeter` in `fra`, with one machine and the `fieldmeter_data` volume mounted at `/data`. Use the existing app, volume and database for an approved update. The public origin is https://rigmonitor.fly.dev. The amount shown in the usage dashboard is a threshold, and variable charges can exceed it.
 
 ## Review and deployment
 

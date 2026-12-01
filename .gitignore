@@ -1,3 +1,4 @@
+# RigMonitor build outputs, local data and credentials.
 node_modules/
 **/bin/
 **/obj/

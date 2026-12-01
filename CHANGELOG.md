@@ -1,4 +1,4 @@
-# Release notes
+# RigMonitor release notes
 
 ## 2.0.0-rc.2 · 1 December 2026
 

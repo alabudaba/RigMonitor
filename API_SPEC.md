@@ -1,4 +1,4 @@
-# Fieldmeter API v1
+# RigMonitor API v1
 
 The configured origin is a complete scheme, host and optional port. HTTP development is explicitly enabled on IPv4 loopback. Cloud traffic uses HTTPS and WSS. Browser mutations require an exact Origin match. The desktop can omit Origin on link start, poll and device disconnect. JSON responses to account APIs are marked no-store. Errors use an HTTP status and an `error` string.
 
