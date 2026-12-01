@@ -88,7 +88,7 @@ async function main() {
     await p.goto(origin + '/guest');
     if (!hosted) {
       const downloadEvent = p.waitForEvent('download');
-      await p.getByRole('link',{name:'Download Fieldmeter.exe'}).click();
+      await p.locator('a[href="/download"]').click();
       const file = await downloadEvent;
       exe = path.join(folder, 'Fieldmeter.exe');
       await file.saveAs(exe);
@@ -132,7 +132,7 @@ async function main() {
       else {
         await p.goto(origin + '/devices');
         const downloaded = p.waitForEvent('download');
-        await p.getByRole('link',{name:'Download Fieldmeter.exe'}).click();
+        await p.locator('a[href="/download"]').click();
         await (await downloaded).saveAs(exe);
       }
       child = launch();
