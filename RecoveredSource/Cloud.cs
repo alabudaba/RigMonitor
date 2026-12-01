@@ -17,6 +17,11 @@ internal sealed class Cloud : IDisposable
     {
         Timeout = TimeSpan.FromSeconds(12),
     };
+    private readonly HttpMessageInvoker transport = new(new SocketsHttpHandler
+    {
+        AllowAutoRedirect = false,
+        UseCookies = false
+    });
     private CancellationTokenSource active;
     private Task worker = Task.CompletedTask;
     internal LocalState.Device Device { get; private set; }
@@ -39,7 +44,7 @@ internal sealed class Cloud : IDisposable
     internal static void Browse(string url) =>
         Process.Start(new ProcessStartInfo(url) { UseShellExecute = true });
 
-    internal async Task Link(string origin, Action<string> display, CancellationToken ct)
+    internal async Task Link(string origin, Action<string> display, CancellationToken ct, bool openBrowser = true)
     {
         if (Device != null)
             throw new InvalidOperationException("Disconnect the linked computer first.");
@@ -48,9 +53,9 @@ internal sealed class Cloud : IDisposable
         var info = await start.Content.ReadFromJsonAsync<JsonElement>(ct);
         var secret = info.GetProperty("deviceCode").GetString();
         var code = info.GetProperty("userCode").GetString();
-        Status = "Waiting for approval";
+        Status = "Waiting for account approval · " + code;
         display(code);
-        Browse(origin + "/link#" + Uri.EscapeDataString(code));
+        if (openBrowser) Browse(origin + "/link#" + Uri.EscapeDataString(code));
         var until = DateTime.UtcNow.AddMinutes(10);
         while (DateTime.UtcNow < until)
         {
@@ -76,6 +81,7 @@ internal sealed class Cloud : IDisposable
                     );
                     LocalState.Save(device);
                     Device = device;
+                    LocalState.LocalOnly = false;
                     Start();
                     return;
                 default:
@@ -140,7 +146,7 @@ internal sealed class Cloud : IDisposable
                 }.Uri;
                 try
                 {
-                    await ws.ConnectAsync(uri, ct).ConfigureAwait(false);
+                    await ws.ConnectAsync(uri, transport, ct).ConfigureAwait(false);
                 }
                 catch (WebSocketException) when (ws.HttpStatusCode == HttpStatusCode.Unauthorized)
                 {
@@ -151,13 +157,14 @@ internal sealed class Cloud : IDisposable
                 }
                 using var connection = CancellationTokenSource.CreateLinkedTokenSource(ct);
                 var inbound = WatchClose(ws, connection);
-                long last = 0;
+                // Start each authorized connection with a new sample, including after leaving Guest Mode.
+                long last = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
                 object inventory = null;
                 try
                 {
                     while (ws.State == WebSocketState.Open && !connection.IsCancellationRequested)
                     {
-                        var source = meters.Inventory;
+                        var source = meters.PublicInventory;
                         if (source != null && inventory != source)
                         {
                             await Send(
@@ -166,7 +173,7 @@ internal sealed class Cloud : IDisposable
                                 {
                                     version = 1,
                                     type = "inventory",
-                                    inventory = Hardware.Inventory(source),
+                                    inventory = source,
                                 },
                                 connection.Token
                             );
@@ -186,7 +193,7 @@ internal sealed class Cloud : IDisposable
                             delay = 1;
                             Status = "Connected";
                         }
-                        await Task.Delay(500, connection.Token).ConfigureAwait(false);
+                        await Task.Delay(1000, connection.Token).ConfigureAwait(false);
                     }
                 }
                 finally
@@ -208,7 +215,7 @@ internal sealed class Cloud : IDisposable
             {
                 break;
             }
-            Status = "Reconnecting";
+            Status = delay >= 8 ? "Offline · retrying" : "Reconnecting";
             try
             {
                 await Task.Delay(delay * 1000 + Random.Shared.Next(1000), ct).ConfigureAwait(false);
@@ -248,6 +255,9 @@ internal sealed class Cloud : IDisposable
     public void Dispose()
     {
         active?.Cancel();
+        try { worker.GetAwaiter().GetResult(); } catch (OperationCanceledException) { }
+        active?.Dispose();
+        transport.Dispose();
         http.Dispose();
     }
 }

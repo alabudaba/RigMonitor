@@ -49,12 +49,12 @@ function panel(heading, description) {
 function actions(...children) {
   return add(el('div', null, 'actions'), ...children);
 }
-async function api(path, method = 'GET', body) {
+async function api(path, method = 'GET', body, headers = {}) {
   const res = await fetch('/api/' + path, {
     method,
     credentials: 'same-origin',
     cache: 'no-store',
-    headers: body ? { 'Content-Type': 'application/json' } : {},
+    headers: body ? { 'Content-Type': 'application/json', ...headers } : headers,
     body: body ? JSON.stringify(body) : undefined,
   });
   const data = await res.json();
@@ -169,17 +169,75 @@ function privacy() {
     ),
   );
 }
+const bridge = 'http://127.0.0.1:47653/v1/';
+async function local(path, token, method = 'GET', timeout = 5000, extra = {}) {
+  const headers = token ? { Authorization: 'Bearer ' + token, ...extra } : {};
+  const r = await fetch(bridge + path, {
+    method, headers, mode: 'cors', credentials: 'omit', cache: 'no-store',
+    redirect: 'error', referrerPolicy: 'no-referrer', signal: AbortSignal.timeout(timeout),
+  });
+  if (!r.ok) throw Object.assign(new Error('Local connection unavailable'), { status: r.status });
+  return r.json();
+}
+async function onboard(mode, device) {
+  const path = 'onboarding/' + mode + '/';
+  const until = Date.now() + 180000;
+  notice('Waiting for Fieldmeter.exe on this PC. Allow local network access if prompted.');
+  while (Date.now() < until) {
+    let ticket;
+    try { ticket = await local(path + 'challenge', null, 'POST'); }
+    catch {
+      await new Promise(resolve => setTimeout(resolve, 2000));
+      continue;
+    }
+    if (!/^[A-F0-9]{64}$/.test(ticket.challenge)) break;
+    notice(mode === 'guest' ? 'Approve Guest Mode in the Windows prompt.' : 'Connecting to Fieldmeter…');
+    try {
+      return await local(path + 'claim', ticket.challenge, 'POST', 90000,
+        device ? { 'X-Fieldmeter-Device': device } : {});
+    } catch { break; }
+  }
+  throw new Error('Setup did not finish. Run Fieldmeter, check local network permission and try again. You can also choose the mode in the tray.');
+}
+function downloadApp() {
+  const a = link('Download Fieldmeter.exe', '/download');
+  a.download = 'Fieldmeter.exe';
+  return a;
+}
+async function accountSetup(user) {
+  const result = await onboard('link');
+  if (result.code && /^[A-HJ-NP-Z2-9]{4}-[A-HJ-NP-Z2-9]{4}$/.test(result.code)) {
+    sessionStorage.setItem('linkCode', result.code);
+    location.replace('/link');
+    return;
+  }
+  const owned = (await api('devices')).some(row => row.id === result.linked);
+  if (!owned) throw new Error('This PC is already linked to another account. Disconnect it in Fieldmeter before linking here.');
+  if (result.suspended && confirm('Resume uploads to ' + user.email + '?')) {
+    if ((await api('me')).id !== user.id) throw new Error('Account changed. Reload to continue.');
+    await onboard('resume', result.linked);
+  }
+  location.replace('/devices');
+}
 async function devices() {
-  await requireUser();
+  const user = await requireUser();
   title('Your computers');
   const list = el('div');
-  main.append(list, link('Link a computer', '/link'));
+  const download = downloadApp();
+  let detecting = false;
+  download.addEventListener('click', async () => {
+    if (detecting) return;
+    detecting = true;
+    try { await accountSetup(user); } catch (e) { notice(e.message, true); }
+    finally { detecting = false; }
+  });
+  main.append(list, actions(download, link('Link a computer', '/link')));
   async function refresh() {
     const rows = await api('devices');
     list.replaceChildren();
     if (!rows.length)
       list.append(
-        panel('No linked computers', 'Open Fieldmeter in the Windows tray and choose Link account.'),
+        panel('No linked computers', 'Download and run Fieldmeter on the PC you want to monitor.'),
       );
     for (const row of rows) {
       const card = el('article', null, 'card device');
@@ -245,10 +303,10 @@ async function linking() {
     sessionStorage.setItem('linkCode', location.hash.slice(1));
     history.replaceState(null, '', '/link');
   }
-  await requireUser();
+  const user = await requireUser();
   title(
     'Link a computer',
-    'Confirm that the code matches the one shown by Fieldmeter on the PC you want to link.',
+    'Link to ' + user.email + '. Compare the code with the Windows notification on this PC before approving.',
   );
   const form = el('form'),
     code = field(form, 'Pairing code', 'text', 'off', sessionStorage.getItem('linkCode') || ''),
@@ -256,17 +314,22 @@ async function linking() {
   code.maxLength = 9;
   name.maxLength = 64;
   async function decide(choice) {
-    await api('link/' + choice, 'POST', { userCode: code.value.trim().toUpperCase(), name: name.value });
+    await api('link/' + choice, 'POST', { userCode: code.value.trim().toUpperCase(), name: name.value }, { 'X-Fieldmeter-Account': String(user.id) });
     sessionStorage.removeItem('linkCode');
     form.remove();
     notice(
       choice === 'approve' ? 'Approved. The PC will connect after its next poll.' : 'Request denied.',
     );
-    main.append(link('View computers', '/devices'));
+    if (choice === 'approve') location.replace('/devices');
+    else main.append(link('View computers', '/devices'));
   }
   submit(form, 'Approve computer', () => decide('approve'));
   form.append(button('Deny', () => decide('deny')));
   main.append(form);
+  if (!code.value) {
+    main.append(actions(downloadApp(), button('Try setup again', () => location.reload())));
+    try { await accountSetup(user); } catch (e) { notice(e.message, true); }
+  }
 }
 async function account() {
   const user = await requireUser();
@@ -437,38 +500,21 @@ function monitor() {
   return render;
 }
 async function guest() {
-  const grant = location.hash.slice(1);
+  let grant = location.hash.slice(1);
   if (grant) history.replaceState(null, '', '/guest');
   title(
     'Guest dashboard',
-    'Run Fieldmeter.exe on this PC, choose Guest Mode in its tray menu and approve this website. Use the tab opened by the app.',
+    'Run Fieldmeter.exe on this PC and approve ten minutes of local access in the Windows prompt.',
   );
   main.append(
-    actions(link('Download for Windows', '/download')),
+    actions(downloadApp(), button('Reconnect', () => location.reload())),
     el(
       'p',
       'If the browser blocks local access, choose Open Fieldmeter in the tray for the embedded dashboard.',
     ),
   );
-  const render = monitor(),
-    base = 'http://127.0.0.1:47653/v1/';
-  if (!grant) {
-    notice('Disconnected · waiting for tray approval');
-    return;
-  }
-  async function local(path, token, method = 'GET') {
-    const r = await fetch(base + path, {
-      method,
-      mode: 'cors',
-      credentials: 'omit',
-      cache: 'no-store',
-      referrerPolicy: 'no-referrer',
-      headers: { Authorization: 'Bearer ' + token },
-      signal: AbortSignal.timeout(5000),
-    });
-    if (!r.ok) throw Object.assign(new Error('Local connection unavailable'), { status: r.status });
-    return r.json();
-  }
+  const render = monitor();
+  if (!grant) ({ grant } = await onboard('guest'));
   const { token } = await local('session', grant, 'POST');
   let rows = [];
   async function refresh() {
@@ -480,7 +526,7 @@ async function guest() {
       notice('Connected locally');
     } catch (e) {
       if ([401, 403].includes(e.status)) {
-        notice('Session ended · approve Guest Mode in the tray to reconnect.', true);
+        notice('Session ended. Select Reconnect to approve another ten minutes.', true);
         return;
       }
       notice('Disconnected or paused · retrying locally', true);

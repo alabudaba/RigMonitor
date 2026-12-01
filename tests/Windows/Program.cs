@@ -2,10 +2,28 @@ using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
 
+if (args.Contains("--retire-self-test")) { InstallChecks.RetireTestCopy(); return; }
+var profile = Directory.CreateTempSubdirectory("fieldmeter-native-check-");
+Environment.SetEnvironmentVariable("FIELDMETER_PROFILE", profile.FullName);
+if (LocalState.OpenOnLaunch || LocalState.Paused) throw new Exception("Unexpected defaults");
+LocalState.OpenOnLaunch = LocalState.Paused = true;
+if (!LocalState.OpenOnLaunch || !LocalState.Paused) throw new Exception("Preferences did not persist");
+foreach (var preference in new[] { false, true })
+foreach (var open in new[] { false, true })
+{
+    if (TrayProgram.OpenDashboard(true, open, preference) ||
+        TrayProgram.OpenDashboard(false, open, preference) != (open || preference))
+        throw new Exception("Unexpected startup dashboard");
+}
+LocalState.OpenOnLaunch = LocalState.Paused = false;
+if (LocalState.OpenOnLaunch || LocalState.Paused) throw new Exception("Preferences did not clear");
+if (Hardware.Numeric("N/A") != null || Hardware.Numeric(double.NaN) != null ||
+    Hardware.Numeric(0) != 0) throw new Exception("Invalid unsupported sensor handling");
 const string origin = "http://127.0.0.1:31662";
 var meters = new Meters();
 meters.Start();
-await using var guest = new Guest(meters);
+var clock = new TestClock();
+await using var guest = new Guest(meters, clock);
 using var client = new HttpClient(new HttpClientHandler { UseProxy = false })
 {
     BaseAddress = new Uri("http://127.0.0.1:" + Guest.Port),
@@ -47,6 +65,27 @@ try
         await Console.In.ReadLineAsync();
         return;
     }
+    await InstallChecks.Run(profile.FullName);
+    guest.Configure(origin);
+    int claims = 0;
+    guest.Onboard = (mode, site, device, ct) => Task.FromResult<object>(new { calls = ++claims });
+    await guest.Listen();
+    string challenge = "/v1/onboarding/guest/challenge", claim = "/v1/onboarding/guest/claim";
+    await Check(Request("POST", challenge, "https://example.invalid"), 403);
+    await Check(Request("GET", "/v1/sample", origin), 403);
+    async Task<string> Ticket() => (await Check(Request("POST", challenge, origin), 200)).GetProperty("challenge").GetString();
+    var ticket = await Ticket();
+    await Check(Request("POST", "/v1/onboarding/link/claim", origin, ticket), 401);
+    clock.Advance(31);
+    await Check(Request("POST", claim, origin, ticket), 401);
+    ticket = await Ticket();
+    await Check(Request("POST", claim, origin, ticket), 200);
+    await Check(Request("POST", claim, origin, ticket), 401);
+    if (claims != 1) throw new Exception("Repeated setup");
+    await Check(Request("GET", "/v1/sample", origin), 403);
+    var expired = new Uri(await guest.Approve(origin)).Fragment[1..];
+    clock.Advance(91);
+    await Check(Request("POST", "/v1/session", origin, expired), 401);
     var url = new Uri(await guest.Approve(origin));
     string grant = url.Fragment.Substring(1);
     await Check(Request("GET", "/v1/sample", origin), 401);
@@ -75,6 +114,8 @@ try
     await Check(Request("GET", "/stats", origin, token), 404);
     meters.Paused = true;
     await Check(Request("GET", "/v1/sample", origin, token), 503);
+    clock.Advance(601);
+    await Check(Request("GET", "/v1/sample", origin, token), 401);
     guest.Revoke();
     await Check(Request("GET", "/v1/sample", origin, token), 403);
     Console.WriteLine(
@@ -84,4 +125,11 @@ try
 finally
 {
     meters.Running = false;
+    profile.Delete(true);
+}
+sealed class TestClock : TimeProvider
+{
+    private DateTimeOffset now = DateTimeOffset.UtcNow;
+    public override DateTimeOffset GetUtcNow() => now;
+    internal void Advance(int seconds) => now = now.AddSeconds(seconds);
 }

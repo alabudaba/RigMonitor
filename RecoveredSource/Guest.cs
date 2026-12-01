@@ -11,6 +11,7 @@ internal sealed class Guest : IAsyncDisposable
 {
     internal const int Port = 47653;
     private readonly Meters meters;
+    private readonly TimeProvider clock;
     private readonly object gate = new();
     private WebApplication server;
     private string origin,
@@ -18,9 +19,29 @@ internal sealed class Guest : IAsyncDisposable
         token;
     private DateTime deadline;
 
-    internal Guest(Meters meters)
+    private string configuredOrigin, challenge, challengeMode;
+    private DateTime challengeExpiry;
+    private Task listening;
+    internal Func<string, string, string, System.Threading.CancellationToken, Task<object>> Onboard;
+    internal bool Active
+    {
+        get { lock (gate) return token != null && clock.GetUtcNow().UtcDateTime < deadline; }
+    }
+
+    internal void Configure(string website)
+    {
+        lock (gate)
+        {
+            Revoke();
+            challenge = null;
+            configuredOrigin = LocalState.Origin(website);
+        }
+    }
+
+    internal Guest(Meters meters, TimeProvider clock = null)
     {
         this.meters = meters;
+        this.clock = clock ?? TimeProvider.System;
     }
 
     private static string Secret() => Convert.ToHexString(RandomNumberGenerator.GetBytes(32));
@@ -29,46 +50,54 @@ internal sealed class Guest : IAsyncDisposable
     {
         lock (gate)
         {
-            grant = token = origin = null;
+            grant = token = origin = challenge = null;
         }
     }
 
     internal async Task<string> Approve(string website)
     {
         website = LocalState.Origin(website);
-        if (server == null)
-        {
-            var builder = WebApplication.CreateSlimBuilder();
-            builder.Logging.ClearProviders();
-            builder.WebHost.ConfigureKestrel(k =>
-            {
-                k.AddServerHeader = false;
-                k.Limits.MaxRequestBodySize = 1024;
-                k.Limits.MaxConcurrentConnections = 16;
-                k.Limits.RequestHeadersTimeout = TimeSpan.FromSeconds(4);
-                k.Limits.KeepAliveTimeout = TimeSpan.FromSeconds(5);
-                k.Listen(IPAddress.Loopback, Port);
-            });
-            var app = builder.Build();
-            app.Run(Handle);
-            try
-            {
-                await app.StartAsync();
-                server = app;
-            }
-            catch
-            {
-                await app.DisposeAsync();
-                throw;
-            }
-        }
+        await Listen();
         lock (gate)
         {
             origin = website;
             token = null;
             grant = Secret();
-            deadline = DateTime.UtcNow.AddSeconds(90);
+            deadline = clock.GetUtcNow().UtcDateTime.AddSeconds(90);
             return website + "/guest#" + grant;
+        }
+    }
+
+    internal Task Listen()
+    {
+        if (listening == null || listening.IsFaulted) listening = StartListener();
+        return listening;
+    }
+
+    private async Task StartListener()
+    {
+        var builder = WebApplication.CreateSlimBuilder();
+        builder.Logging.ClearProviders();
+        builder.WebHost.ConfigureKestrel(k =>
+        {
+            k.AddServerHeader = false;
+            k.Limits.MaxRequestBodySize = 1024;
+            k.Limits.MaxConcurrentConnections = 16;
+            k.Limits.RequestHeadersTimeout = TimeSpan.FromSeconds(4);
+            k.Limits.KeepAliveTimeout = TimeSpan.FromSeconds(5);
+            k.Listen(IPAddress.Loopback, Port);
+        });
+        var app = builder.Build();
+        app.Run(Handle);
+        try
+        {
+            await app.StartAsync();
+            server = app;
+        }
+        catch
+        {
+            await app.DisposeAsync();
+            throw;
         }
     }
 
@@ -78,6 +107,11 @@ internal sealed class Guest : IAsyncDisposable
         var res = ctx.Response;
         object result = null;
         res.Headers.CacheControl = "no-store";
+        if (req.Path.StartsWithSegments("/v1/onboarding"))
+        {
+            await HandleOnboarding(ctx);
+            return;
+        }
         lock (gate)
         {
             if (
@@ -116,7 +150,7 @@ internal sealed class Guest : IAsyncDisposable
             if (
                 req.Method != method
                 || expected == null
-                || DateTime.UtcNow >= deadline
+                || clock.GetUtcNow().UtcDateTime >= deadline
                 || req.Headers.Authorization.ToString() != "Bearer " + expected
             )
             {
@@ -127,7 +161,7 @@ internal sealed class Guest : IAsyncDisposable
             {
                 grant = null;
                 token = Secret();
-                deadline = DateTime.UtcNow.AddMinutes(10);
+                deadline = clock.GetUtcNow().UtcDateTime.AddMinutes(10);
                 result = new
                 {
                     token,
@@ -144,10 +178,69 @@ internal sealed class Guest : IAsyncDisposable
                 result = new
                 {
                     sample = meters.PublicSample,
-                    inventory = Hardware.Inventory(meters.Inventory),
+                    inventory = meters.PublicInventory,
                 };
         }
         await res.WriteAsJsonAsync(result);
+    }
+
+    private async Task HandleOnboarding(HttpContext ctx)
+    {
+        var request = ctx.Request;
+        var response = ctx.Response;
+        string site = request.Headers.Origin.ToString();
+        var parts = request.Path.Value.Split('/');
+        if (parts.Length != 5 || parts[3] is not ("guest" or "link" or "resume") ||
+            parts[4] is not ("challenge" or "claim"))
+        {
+            response.StatusCode = 404;
+            return;
+        }
+        var mode = parts[3];
+        string issued = null;
+        lock (gate)
+        {
+            if (request.Host.Value != "127.0.0.1:" + Port || site != configuredOrigin ||
+                Onboard == null)
+            {
+                response.StatusCode = 403;
+                return;
+            }
+            response.Headers.AccessControlAllowOrigin = site;
+            response.Headers.Vary = "Origin";
+            if (request.Method == "OPTIONS" && request.Headers.AccessControlRequestMethod == "POST")
+            {
+                response.Headers.AccessControlAllowMethods = "POST";
+                response.Headers.AccessControlAllowHeaders = "Authorization, X-Fieldmeter-Device";
+                response.Headers["Access-Control-Allow-Private-Network"] = "true";
+                response.StatusCode = 204;
+                return;
+            }
+            if (request.Method != "POST") { response.StatusCode = 405; return; }
+            if (parts[4] == "challenge")
+            {
+                issued = challenge = Secret();
+                challengeMode = mode;
+                challengeExpiry = clock.GetUtcNow().UtcDateTime.AddSeconds(30);
+            }
+            else
+            {
+                if (challenge == null || challengeMode != mode || clock.GetUtcNow().UtcDateTime >= challengeExpiry ||
+                    request.Headers.Authorization.ToString() != "Bearer " + challenge)
+                {
+                    response.StatusCode = 401;
+                    return;
+                }
+                challenge = null;
+            }
+        }
+        if (issued != null) await response.WriteAsJsonAsync(new { challenge = issued });
+        else
+        {
+            var result = await Onboard(mode, site, request.Headers["X-Fieldmeter-Device"].ToString(), ctx.RequestAborted);
+            if (result == null) response.StatusCode = 409;
+            else await response.WriteAsJsonAsync(result);
+        }
     }
 
     public async ValueTask DisposeAsync()

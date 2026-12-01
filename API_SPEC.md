@@ -25,6 +25,12 @@ The configured origin is a complete scheme, host and optional port. HTTP develop
 
 A pairing request carries independent random codes. Show the short code in the tray and verification page. Keep the long one confined to the client. Compare the displayed code and explicitly approve within ten minutes. A second poll within three seconds returns 429. A transaction consumes a decision on delivery. Losing the successful poll response requires a new link request. An account can remove the unclaimed device from its list.
 
+## Browser onboarding
+
+Browser setup uses the loopback listener on port 47653. For `guest`, `link` or `resume`, POST `/v1/onboarding/{mode}/challenge`, then POST its 30-second challenge as a bearer to `/v1/onboarding/{mode}/claim`. Both endpoints check literal Host and exact configured Origin and support scoped CORS preflight. Credentials travel in headers and response bodies. The guest claim returns a single-use grant after Windows consent. The link claim requires native approval for a new computer and returns only the short comparison code. The app retains the device code and polls the ordinary pairing service. The signed-in browser confirms the displayed account. Updated browsers send `X-Fieldmeter-Account` with their pairing decision, and the service rejects a changed session identity.
+
+For an existing link, the response contains the linked device ID and suspension state. The browser checks its owned devices before offering resume. Resume requires the matching ID in `X-Fieldmeter-Device` and Windows confirmation. User cancellation or an overlapping operation returns 409. A used, expired or wrong-mode challenge returns 401. See the [Guest contract](docs/guest-contract.md).
+
 ## Ingest
 
 Connect `/ingest` with `Authorization: Bearer <deviceToken>` in the WebSocket handshake. Browser-origin upgrades are rejected. Send UTF-8 JSON text frames, at most 16 KiB per frame. A device may have one active connection. Invalid samples close with 1008. A second active connection or capacity limit can close with 1013. A revoked token fails subsequent handshakes with HTTP 401.

@@ -35,7 +35,7 @@ const { randomBytes } = require('node:crypto'),
     await page.goto(origin + '/link#' + link.userCode);
     await page.getByLabel('Computer name').fill('Test laptop');
     await page.getByRole('button', { name: 'Approve computer' }).click();
-    await page.getByText('Approved.', { exact: false }).waitFor();
+    await page.waitForURL('**/devices');
     const d = (
       await app.inject({
         method: 'POST',

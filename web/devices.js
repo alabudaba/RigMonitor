@@ -37,6 +37,9 @@ module.exports = async function devices(app) {
   for (const decision of ['approve', 'deny']) {
     app.post('/api/link/' + decision, restricted, async (req) => {
       const user = member(app, req);
+      const intended = req.headers['x-fieldmeter-account'];
+      if (intended !== undefined && intended !== String(user.user_id))
+        fail(409, 'Account changed. Reload to confirm the intended account.');
       const now = Date.now();
       let bucket = failures.get(user.user_id);
       if (!bucket || bucket.until <= now) {

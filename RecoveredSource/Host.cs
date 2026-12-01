@@ -85,6 +85,7 @@ internal sealed class Host : IDisposable
 		{
 			page = streamReader.ReadToEnd();
 		}
+		Meters.Paused = LocalState.Paused;
 		Meters.Start();
 		Listen(local, tls: false);
 	}

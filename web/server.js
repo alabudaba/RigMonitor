@@ -123,6 +123,10 @@ async function build({
           'Content-Security-Policy',
           "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src http://127.0.0.1:47653; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
         );
+      else if (route === '/link' || route === '/devices') {
+        const csp = reply.getHeader('Content-Security-Policy');
+        reply.header('Content-Security-Policy', csp.replace(/connect-src [^;]+/, '$& http://127.0.0.1:47653'));
+      }
       return reply.sendFile('index.html');
     });
   }

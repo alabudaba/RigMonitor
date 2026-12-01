@@ -74,6 +74,19 @@ async function until(fn) {
   throw Error('Timed out waiting for expected result');
 }
 
+test('link confirmation is bound to the displayed account; loopback CSP is scoped', async t => {
+  const { api, user } = await setup(t);
+  const a = await user();
+  const code = (await api('/api/link/start', 'POST')).json().userCode;
+  const approve = id => api('/api/link/approve', 'POST', { userCode: code }, a.cookie, { 'x-fieldmeter-account': id });
+  assert.equal((await approve('another-user')).statusCode, 409);
+  assert.equal((await approve(String((await api('/api/me', 'GET', undefined, a.cookie)).json().id))).statusCode, 200);
+  for (const route of ['/guest', '/devices', '/link', '/', '/account']) {
+    const csp = (await api(route)).headers['content-security-policy'];
+    assert.equal(csp.includes('http://127.0.0.1:47653'), ['/guest','/devices','/link'].includes(route));
+  }
+});
+
 test('registration, normalization, session hashes, CSRF, password rotation, expiration and logout', async (t) => {
   const { api, user, app } = await setup(t);
   assert.equal(

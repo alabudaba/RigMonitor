@@ -63,6 +63,24 @@ internal static class LocalState
         return uri.GetLeftPart(UriPartial.Authority);
     }
 
+    internal static bool OpenOnLaunch
+    {
+        get => File.Exists(FileAt("open-dashboard"));
+        set => Flag("open-dashboard", value);
+    }
+
+    internal static bool Paused
+    {
+        get => File.Exists(FileAt("paused"));
+        set => Flag("paused", value);
+    }
+
+    private static void Flag(string name, bool enabled)
+    {
+        if (enabled) Write(name, Array.Empty<byte>());
+        else if (File.Exists(FileAt(name))) File.Delete(FileAt(name));
+    }
+
     internal static bool LocalOnly
     {
         get => File.Exists(FileAt("local-only"));
@@ -88,7 +106,7 @@ internal static class LocalState
                     ? File.ReadAllText(FileAt("website.txt"))
                     : fallback
             );
-        return string.IsNullOrWhiteSpace(configured) ? null : Origin(configured);
+        return Origin(string.IsNullOrWhiteSpace(configured) ? fallback : configured);
     }
 
     private static void Write(string name, byte[] bytes)

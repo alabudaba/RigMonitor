@@ -6,6 +6,14 @@ The account service, read-only loopback guest API and recovered local dashboard 
 
 The embedded dashboard retains the existing trusted-LAN feature. A user explicitly enables a private-IPv4 TLS listener, compares its self-signed certificate fingerprint and pairs with a short-lived, attempt-limited code. Power and folder access require separate local actions. An approved phone can use those controls. Folder listing checks directories, reparse points, path components, selection version and authorization. The fixed Windows shutdown executable takes a fixed argument selected by the local feature. It is never called by the public interfaces. No sensor drivers are installed. Existing optional LibreHardwareMonitor WMI data are read at the current user's permission level.
 
+## Onboarding and legacy surfaces
+
+An idle loopback listener accepts setup requests only from the configured website origin. Neither a challenge nor a browser session authorizes sampling before native consent. Guest grants, session bearers and pairing device codes use separate lifetimes and scopes. The Guest document's connection policy allows only loopback. The link and device-list pages additionally allow the fixed IPv4 loopback endpoint. The credential exchange does not rely on an EXE filename, download URL, referrer, cookies on localhost or a custom URI scheme. Browser local-network permission is separate from Windows consent.
+
+A local process can bind an unused port or forge an Origin header. Users should compare the browser code against Fieldmeter's Windows notification before approving an account. A server-side check binds approval to the account displayed by the candidate website. Native consent also gates requests initiated by other programs on the same machine. No equivalent authentication of the binary's publisher is available for the unsigned candidate.
+
+The optional LAN server accepts a private-network TLS connection after the user starts sharing. Certificate fingerprint verification, separate folder selection and deliberate power enablement remain important. Directory metadata, large-directory enumeration and a paired phone's ability to request power operations carry more risk than public telemetry. Keep these features opt-in and review whether to ship them in the first public build. Removing them requires a separate product decision.
+
 ## Account service
 
 - Argon2id uses 19 MiB, three iterations and one lane for new hashes. Existing hashes retain their parameters. Verification uses a dummy hash for unknown accounts and limits concurrent password operations.
@@ -26,4 +34,4 @@ Same-user malware or a compromised allowed website can use an active credential.
 
 Email is an account identifier. Verification and password recovery require an approved delivery service. A future implementation should use random single-use expiring challenge tokens with hashes at rest, uniform recovery responses, throttling, and session revocation after reset. No recovery endpoint or email sender is active.
 
-During local infrastructure inspection a Fly credential appeared in a tool error transcript. The operator was notified to revoke the affected credential and reauthenticate before deployment. The credential is excluded from repository files.
+During local infrastructure inspection a Fly credential appeared in a tool error transcript. The operator reports logging out and authenticating again. Server-side invalidation of the earlier credential has not been independently verified. The credential is excluded from repository files.

@@ -12,11 +12,12 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   const folder = fs.mkdtempSync(path.join(os.tmpdir(), 'fieldmeter-native-'));
   const origin = 'http://127.0.0.1:31879',
     database = path.join(folder, 'test.db');
-  const exe = path.resolve(__dirname, '../../release/Fieldmeter.exe');
+  const exe = process.env.FIELDMETER_TEST_EXE || path.resolve(__dirname, '../../release/Fieldmeter.exe');
   let app,
     child,
     approval,
-    ingests = 0;
+    ingests = 0,
+    payloadBytes = 0;
   const account = { email: 'desktop@example.invalid', password: randomBytes(24).toString('hex') };
   const api = (url, method = 'GET', payload, cookie = '') =>
     app.inject({ url, method, payload, headers: { origin, cookie } });
@@ -29,6 +30,9 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
     });
     app.addHook('onRequest', async (req) => {
       if (req.url === '/ingest') ingests++;
+    });
+    app.websocketServer.on('connection', (socket, request) => {
+      if (request.url === '/ingest') socket.on('message', data => { payloadBytes += data.length; });
     });
     await app.listen({ port: 31879, host: '127.0.0.1' });
   }
@@ -104,7 +108,8 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
           .readdirSync(folder)
           .filter((f) => f.startsWith('test.db'))
           .reduce((sum, f) => sum + fs.statSync(path.join(folder, f)).size, 0),
-      initialBytes = dbBytes();
+      initialBytes = dbBytes(),
+      initialPayload = payloadBytes;
     const measureStart = Date.now();
     const { stdout } = await require('node:util').promisify(cp.execFile)(
       'powershell.exe',
@@ -151,6 +156,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
         exeCpuPercentOfOneCore: ((after.CPU - before.CPU) * 100) / elapsed,
         exeWorkingSetBefore: before.WorkingSet64,
         exeWorkingSetAfter: after.WorkingSet64,
+        ingestPayloadBytesPerSecond: (payloadBytes - initialPayload) / elapsed,
         serverRSS: process.memoryUsage().rss,
         dbGrowthBytes: dbBytes() - initialBytes,
         sampleBytes: Buffer.byteLength(JSON.stringify(latest)),

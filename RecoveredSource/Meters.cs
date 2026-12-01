@@ -33,6 +33,7 @@ internal class Meters
 	}
 
 	internal volatile object Inventory;
+	internal volatile object PublicInventory;
 
 	internal volatile object Current;
 
@@ -66,6 +67,7 @@ internal class Meters
 		List<Dictionary<string, object>> list = new List<Dictionary<string, object>>();
 		try
 		{
+			string[] columns = fields.Split(',');
 			using ManagementObjectSearcher managementObjectSearcher = new ManagementObjectSearcher(scope, "SELECT " + fields + " FROM " + name);
 			using ManagementObjectCollection managementObjectCollection = managementObjectSearcher.Get();
 			foreach (ManagementObject item in managementObjectCollection)
@@ -73,10 +75,10 @@ internal class Meters
 				using (item)
 				{
 					Dictionary<string, object> dictionary = Row();
-					string[] array = fields.Split(',');
-					foreach (string text in array)
+					foreach (string text in columns)
 					{
-						dictionary[text] = ((item[text] is string) ? ((string)item[text]).Trim() : item[text]);
+						var value = item[text];
+						dictionary[text] = value is string label ? label.Trim() : value;
 					}
 					list.Add(dictionary);
 				}
@@ -129,15 +131,6 @@ internal class Meters
 		}
 	}
 
-	private static double? Number(string s)
-	{
-		if (!double.TryParse(s, NumberStyles.Float, CultureInfo.InvariantCulture, out var result))
-		{
-			return null;
-		}
-		return result;
-	}
-
 	internal void Start()
 	{
 		Thread thread = new Thread(() =>
@@ -150,6 +143,7 @@ internal class Meters
 			{
 				Inventory = Row("error", "Windows inventory unavailable");
 			}
+			PublicInventory = Hardware.Inventory(Inventory);
 		});
 		thread.IsBackground = true;
 		thread.Start();
@@ -193,9 +187,8 @@ internal class Meters
 		bool flag = GlobalMemoryStatusEx(memory);
 		double? num3 = (flag ? new double?(memory.total - memory.available) : ((double?)null));
 		double? num4 = (flag ? new double?(memory.total) : ((double?)null));
-		string[] array = Nvidia("utilization.gpu,temperature.gpu,memory.used,power.draw");
-		if(array?.Length != 4) array=null;
-		double? num5 = ((array == null) ? ((double?)null) : Number(array[0]));
+		var nvidia = hardware.NvidiaReading;
+		double? num5 = Hardware.Numeric(nvidia?[1]);
 		List<object> list = new List<object>();
 		DriveInfo[] drives = DriveInfo.GetDrives();
 		foreach (DriveInfo driveInfo in drives)
@@ -224,7 +217,7 @@ internal class Meters
 		});
 		history.RemoveAll((object v) => (long)((object[])v)[0] < time - 120000);
 		if(history.Count>100)history.RemoveAt(0);
-		Current = Row("ts", time, "cpu", num, "gpu", num5, "used", num3, "total", num4, "load", flag ? new double?(memory.load) : ((double?)null), "temp", (array == null) ? ((double?)null) : Number(array[1]), "vused", (array == null) ? ((double?)null) : Number(array[2]), "watts", (array == null) ? ((double?)null) : Number(array[3]), "volumes", list, "history", history.ToArray());
+		Current = Row("ts", time, "cpu", num, "gpu", num5, "used", num3, "total", num4, "load", flag ? new double?(memory.load) : ((double?)null), "temp", Hardware.Numeric(nvidia?[2]), "vused", Hardware.Numeric(nvidia?[5]), "watts", Hardware.Numeric(nvidia?[4]), "volumes", list, "history", history.ToArray());
 		PublicSample=hardware.Sample((Dictionary<string,object>)Current);
 	}
 }

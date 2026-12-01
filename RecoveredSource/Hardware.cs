@@ -79,6 +79,9 @@ internal sealed class Hardware
 {
     private volatile Row details = new();
     private long refreshed;
+    private volatile string[] primaryNvidia;
+    internal string[] NvidiaReading => Environment.TickCount64 - Interlocked.Read(ref refreshed) < 20000
+        ? primaryNvidia : null;
 
     internal static string Text(object value) =>
         value == null
@@ -105,6 +108,9 @@ internal sealed class Hardware
     internal void Collect(Func<bool> running, Func<bool> paused)
     {
         var adapters = GraphicsAdapters.Read();
+        long nextStorage = 0, nextSensorProbe = 0;
+        var disks = new List<Row>();
+        var reliability = new List<Row>();
         while (running())
         {
             if (!paused())
@@ -132,12 +138,14 @@ internal sealed class Hardware
                         "Win32_PerfFormattedData_GPUPerformanceCounters_GPUAdapterMemory",
                         "Name,DedicatedUsage"
                     );
-                    var sensors = Meters.Read(
+                    var sensors = Environment.TickCount64 < nextSensorProbe ? new List<Row>() : Meters.Read(
                         "Sensor",
                         "Identifier,Parent,SensorType,Name,Value",
                         @"root\LibreHardwareMonitor"
                     );
-                    var gpuSensors = Meters
+                    if (sensors.Count == 0 && Environment.TickCount64 >= nextSensorProbe)
+                        nextSensorProbe = Environment.TickCount64 + 60000;
+                    var gpuSensors = sensors.Count == 0 ? new List<Row>() : Meters
                         .Read(
                             "Hardware",
                             "Identifier,HardwareType,Name",
@@ -156,6 +164,7 @@ internal sealed class Hardware
                         )
                         .Where(a => a.Length == 7)
                         .ToList();
+                    primaryNvidia = nv.FirstOrDefault();
                     foreach (var adapter in adapters)
                     {
                         var groups = engines
@@ -166,6 +175,7 @@ internal sealed class Hardware
                             )
                             .GroupBy(r => Convert.ToString(r["Name"]).Split("phys_").Last());
                         double? busy = groups
+                            .Where(g => g.Any(r => Value(r, "UtilizationPercentage").HasValue))
                             .Select(g =>
                                 (double?)
                                     Math.Min(
@@ -236,16 +246,20 @@ internal sealed class Hardware
                     }
                     foreach (var n in nv)
                         gpus.Add(Gpu(n[0], n, null, null));
-                    var disks = Meters.Read(
-                        "MSFT_PhysicalDisk",
-                        "DeviceId,HealthStatus",
-                        @"root\Microsoft\Windows\Storage"
-                    );
-                    var reliability = Meters.Read(
-                        "MSFT_StorageReliabilityCounter",
-                        "DeviceId,Temperature",
-                        @"root\Microsoft\Windows\Storage"
-                    );
+                    if (Environment.TickCount64 >= nextStorage)
+                    {
+                        nextStorage = Environment.TickCount64 + 30000;
+                        disks = Meters.Read(
+                            "MSFT_PhysicalDisk",
+                            "DeviceId,HealthStatus",
+                            @"root\Microsoft\Windows\Storage"
+                        );
+                        reliability = Meters.Read(
+                            "MSFT_StorageReliabilityCounter",
+                            "DeviceId,Temperature",
+                            @"root\Microsoft\Windows\Storage"
+                        );
+                    }
                     double? Package(string type) =>
                         Value(
                             sensors.FirstOrDefault(r =>
@@ -281,9 +295,9 @@ internal sealed class Hardware
                         "writeBps",
                         Value(disk, "DiskWriteBytesPersec"),
                         "rxBps",
-                        net.Count > 0 ? net.Sum(r => Value(r, "BytesReceivedPersec")) : null,
+                        net.Any(r => Value(r, "BytesReceivedPersec").HasValue) ? net.Sum(r => Value(r, "BytesReceivedPersec")) : null,
                         "txBps",
-                        net.Count > 0 ? net.Sum(r => Value(r, "BytesSentPersec")) : null,
+                        net.Any(r => Value(r, "BytesSentPersec").HasValue) ? net.Sum(r => Value(r, "BytesSentPersec")) : null,
                         "gpus",
                         gpus,
                         "fansRpm",
